@@ -24,13 +24,8 @@
 // Записи в линейном списке содержат ключевое поле типа int. Сформировать двунаправленный список.
 // Удалить из него элемент с заданным номером, добавить элемент в начало списка.
 
-// Лабораторная работа: линейные списки. Вариант 6.
-// Записи содержат ключевое поле типа int. Двунаправленный список.
-// Удалить элемент с заданным номером, добавить элемент в начало списка.
-
 #include <iostream>
 #include <fstream>
-#include <clocale>
 using namespace std;
 
 struct Element
@@ -47,21 +42,34 @@ struct List
 };
 
 // 1. Создание пустого списка
-List* createList()
+List CreateList()
 {
-    List* l = new List;
-    l->head = NULL;
-    l->tail = NULL;
-    return l;
+    return { NULL, NULL };
 }
 
-// Добавление элемента в конец (используется при формировании и восстановлении списка)
+// 2. Добавление в начало
+void push_front(List* l, int value)
+{
+    Element* e = new Element;
+    e->data = value;
+    e->prev = NULL;
+    e->next = l->head;
+
+    if (l->head != NULL)
+        l->head->prev = e;      // старая голова указывает назад на новый элемент
+    else
+        l->tail = e;            // список был пустой: e и голова, и хвост
+    l->head = e;
+}
+
+// вспомогательная: добавление в конец (для восстановления из файла)
 void push_back(List* l, int value)
 {
     Element* e = new Element;
     e->data = value;
     e->next = NULL;
     e->prev = l->tail;
+
     if (l->tail != NULL)
         l->tail->next = e;
     else
@@ -69,133 +77,105 @@ void push_back(List* l, int value)
     l->tail = e;
 }
 
-// 2. Добавление элемента в начало списка
-void push_front(List* l, int value)
-{
-    Element* e = new Element;
-    e->data = value;
-    e->prev = NULL;
-    e->next = l->head;
-    if (l->head != NULL)
-        l->head->prev = e;
-    else
-        l->tail = e;
-    l->head = e;
-}
-
-// 3. Удаление элемента с заданным номером (нумерация с 1)
+// 3. Удаление элемента с номером pos (нумерация с 1)
 bool delete_num(List* l, int pos)
 {
-    if (pos < 1)
-        return false;
+    if (pos < 1) return false;
+
     Element* e = l->head;
     for (int i = 1; i < pos && e != NULL; i++)
         e = e->next;
-    if (e == NULL)
-        return false;                 // элемента с таким номером нет
+    if (e == NULL) return false;        // номер больше длины списка
 
     if (e->prev != NULL)
         e->prev->next = e->next;
     else
-        l->head = e->next;
+        l->head = e->next;              // удаляем голову
+
     if (e->next != NULL)
         e->next->prev = e->prev;
     else
-        l->tail = e->prev;
+        l->tail = e->prev;              // удаляем хвост
+
     delete e;
     return true;
 }
 
-// 4. Печать списка
-void printList(List* l)
+// 4. Печать
+void PrintSpisok(List* l)
 {
     if (l->head == NULL)
     {
         cout << "Список пустой" << endl;
         return;
     }
-    for (Element* e = l->head; e != NULL; e = e->next)
-        cout << e->data << " ";
+    for (Element* p = l->head; p != NULL; p = p->next)
+        cout << p->data << " ";
     cout << endl;
 }
 
-// 5. Запись списка в файл
-bool saveList(List* l, const char* name)
+// 5. Запись в файл
+bool SaveToFile(List* l, const char* filename)
 {
-    ofstream f(name);
-    if (!f)
-    {
-        cout << "Ошибка открытия файла " << name << endl;
-        return false;
-    }
-    for (Element* e = l->head; e != NULL; e = e->next)
-        f << e->data << "\n";
-    if (!f)
-    {
-        cout << "Ошибка записи в файл " << name << endl;
-        return false;
-    }
+    ofstream f(filename);
+    if (!f) return false;
+    for (Element* p = l->head; p != NULL; p = p->next)
+        f << p->data << endl;
     return true;
 }
 
 // 6. Уничтожение списка
-void destroyList(List* l)
+void DestroyList(List* l)
 {
-    Element* e = l->head;
-    while (e != NULL)
+    Element* p = l->head;
+    while (p != NULL)
     {
-        Element* next = e->next;
-        delete e;
-        e = next;
+        Element* next = p->next;        // запомнить до delete
+        delete p;
+        p = next;
     }
     l->head = NULL;
     l->tail = NULL;
 }
 
-// 7. Восстановление списка из файла
-bool loadList(List* l, const char* name)
+// 7. Восстановление из файла
+bool LoadFromFile(List* l, const char* filename)
 {
-    ifstream f(name);
-    if (!f)
-    {
-        cout << "Ошибка открытия файла " << name << endl;
-        return false;
-    }
-    int value;
-    while (f >> value)
-        push_back(l, value);
+    ifstream f(filename);
+    if (!f) return false;
+    int x;
+    while (f >> x)
+        push_back(l, x);
     return true;
 }
 
 int main()
 {
     setlocale(LC_ALL, "Russian");
+    const char* fname = "list.txt";
 
-    List* list = createList();
-    for (int i = 1; i <= 5; i++)
-        push_back(list, i * 10);
-    cout << "Исходный список:" << endl;
-    printList(list);
+    List l = CreateList();
+    PrintSpisok(&l);                    // Список пустой
 
-    cout << "Удаление элемента с номером 3:" << endl;
-    if (!delete_num(list, 3))
-        cout << "Элемента с таким номером нет" << endl;
-    printList(list);
+    push_front(&l, 10);
+    PrintSpisok(&l);                    // 10
+    push_front(&l, 20);
+    PrintSpisok(&l);                    // 20 10
+    push_front(&l, 30);
+    PrintSpisok(&l);                    // 30 20 10
+    push_front(&l, 40);
+    PrintSpisok(&l);                    // 40 30 20 10
 
-    cout << "Добавление элемента 5 в начало:" << endl;
-    push_front(list, 5);
-    printList(list);
+    delete_num(&l, 2);
+    PrintSpisok(&l);                    // 40 20 10
 
-    saveList(list, "list.txt");
-    destroyList(list);
-    cout << "Список после уничтожения:" << endl;
-    printList(list);
+    SaveToFile(&l, fname);
+    DestroyList(&l);
+    PrintSpisok(&l);                    // Список пустой
 
-    loadList(list, "list.txt");
-    cout << "Список, восстановленный из файла:" << endl;
-    printList(list);
+    LoadFromFile(&l, fname);
+    PrintSpisok(&l);                    // 40 20 10
 
-    destroyList(list);
-    delete list;
+    DestroyList(&l);
     return 0;
 }
