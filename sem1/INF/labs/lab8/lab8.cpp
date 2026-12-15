@@ -58,54 +58,163 @@ bool hasTwo(Student& s)
 void create()
 {
     FILE* f = fopen("students.dat", "wb");
+    if (f == NULL)
+    {
+        cout << "Ошибка открытия файла students.dat для записи" << endl;
+        return;
+    }
     int n;
     cout << "Сколько школьников? ";
-    cin >> n;
+    if (!(cin >> n) || n < 0)
+    {
+        cout << "Ошибка ввода количества школьников" << endl;
+        fclose(f);
+        return;
+    }
     for (int i = 0; i < n; i++) {
         Student s;
         input(s);
-        fwrite(&s, sizeof(Student), 1, f);
+        if (fwrite(&s, sizeof(Student), 1, f) != 1)
+        {
+            cout << "Ошибка записи в файл students.dat" << endl;
+            fclose(f);
+            return;
+        }
     }
-    fclose(f);
+    if (fclose(f) != 0)
+        cout << "Ошибка закрытия файла students.dat" << endl;
 }
 // печать файла
 void print()
 {
     FILE* f = fopen("students.dat", "rb");
+    if (f == NULL)
+    {
+        cout << "Ошибка открытия файла students.dat для чтения" << endl;
+        return;
+    }
     Student s;
     cout << "--- Файл ---" << endl;
     while (fread(&s, sizeof(Student), 1, f) == 1)
         printOne(s);
+    if (ferror(f))
+        cout << "Ошибка чтения из файла students.dat" << endl;
     fclose(f);
 }
 // удаление: переписываем во временный файл всех, кроме тех, у кого есть двойка
 void removeBad()
 {
-    FILE* in  = fopen("students.dat", "rb");
+    FILE* in = fopen("students.dat", "rb");
+    if (in == NULL)
+    {
+        cout << "Ошибка открытия файла students.dat для чтения" << endl;
+        return;
+    }
     FILE* out = fopen("tmp.dat", "wb");
+    if (out == NULL)
+    {
+        cout << "Ошибка открытия файла tmp.dat для записи" << endl;
+        fclose(in);
+        return;
+    }
     Student s;
+    bool ok = true;
     while (fread(&s, sizeof(Student), 1, in) == 1)
-        if (!hasTwo(s))
-            fwrite(&s, sizeof(Student), 1, out);
-    fclose(in);
-    fclose(out);
-    remove("students.dat");
-    rename("tmp.dat", "students.dat");
+    {
+        if (!hasTwo(s) && fwrite(&s, sizeof(Student), 1, out) != 1)
+        {
+            cout << "Ошибка записи в файл tmp.dat" << endl;
+            ok = false;
+            break;
+        }
+    }
+    if (ferror(in))
+    {
+        cout << "Ошибка чтения из файла students.dat" << endl;
+        ok = false;
+    }
+    if (fclose(in) != 0)
+    {
+        cout << "Ошибка закрытия файла students.dat" << endl;
+        ok = false;
+    }
+    if (fclose(out) != 0)
+    {
+        cout << "Ошибка закрытия файла tmp.dat" << endl;
+        ok = false;
+    }
+    if (!ok)
+    {
+        remove("tmp.dat");
+        return;
+    }
+    if (remove("students.dat") != 0)
+    {
+        cout << "Ошибка удаления файла students.dat" << endl;
+        return;
+    }
+    if (rename("tmp.dat", "students.dat") != 0)
+        cout << "Ошибка переименования файла tmp.dat" << endl;
 }
 // добавление в начало: сначала новая запись, потом все старые
 void addToStart()
 {
-    FILE* in  = fopen("students.dat", "rb");
+    FILE* in = fopen("students.dat", "rb");
+    if (in == NULL)
+    {
+        cout << "Ошибка открытия файла students.dat для чтения" << endl;
+        return;
+    }
     FILE* out = fopen("tmp.dat", "wb");
+    if (out == NULL)
+    {
+        cout << "Ошибка открытия файла tmp.dat для записи" << endl;
+        fclose(in);
+        return;
+    }
     Student s;
     input(s);
-    fwrite(&s, sizeof(Student), 1, out);
-    while (fread(&s, sizeof(Student), 1, in) == 1)
-        fwrite(&s, sizeof(Student), 1, out);
-    fclose(in);
-    fclose(out);
-    remove("students.dat");
-    rename("tmp.dat", "students.dat");
+    bool ok = true;
+    if (fwrite(&s, sizeof(Student), 1, out) != 1)
+    {
+        cout << "Ошибка записи в файл tmp.dat" << endl;
+        ok = false;
+    }
+    while (ok && fread(&s, sizeof(Student), 1, in) == 1)
+    {
+        if (fwrite(&s, sizeof(Student), 1, out) != 1)
+        {
+            cout << "Ошибка записи в файл tmp.dat" << endl;
+            ok = false;
+        }
+    }
+    if (ferror(in))
+    {
+        cout << "Ошибка чтения из файла students.dat" << endl;
+        ok = false;
+    }
+    if (fclose(in) != 0)
+    {
+        cout << "Ошибка закрытия файла students.dat" << endl;
+        ok = false;
+    }
+    if (fclose(out) != 0)
+    {
+        cout << "Ошибка закрытия файла tmp.dat" << endl;
+        ok = false;
+    }
+    if (!ok)
+    {
+        remove("tmp.dat");
+        return;
+    }
+    if (remove("students.dat") != 0)
+    {
+        cout << "Ошибка удаления файла students.dat" << endl;
+        return;
+    }
+    if (rename("tmp.dat", "students.dat") != 0)
+        cout << "Ошибка переименования файла tmp.dat" << endl;
 }
 
 int main()

@@ -13,9 +13,11 @@ int main()
         cout << "Error reading f2" << endl;
         return 1;
     }
+    // Байты согласных заданы в кодировке Windows-1251, чтобы результат
+    // не зависел от кодировки исходного файла программы.
     const string alf =
-        "бвгджзйклмнпрстфхцчшщ"
-        "БВГДЖЗЙКЛМНПРСТФХЦЧШЩ"
+        "\xE1\xE2\xE3\xE4\xE6\xE7\xE9\xEA\xEB\xEC\xED\xEF\xF0\xF1\xF2\xF4\xF5\xF6\xF7\xF8\xF9"
+        "\xC1\xC2\xC3\xC4\xC6\xC7\xC9\xCA\xCB\xCC\xCD\xCF\xD0\xD1\xD2\xD4\xD5\xD6\xD7\xD8\xD9"
         "bcdfghjklmnpqrstvwxyz"
         "BCDFGHJKLMNPQRSTVWXYZ";
     char symv;

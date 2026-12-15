@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="1000" height="700" fill="#fff"/>
+<rect x="245.0" y="29.0" width="170" height="52" rx="26.0" ry="26.0" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="330" y="55.0" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">Начало</text>
+<rect x="245.0" y="122.0" width="170" height="56" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="330" y="150.0" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">r = 0</text>
+<polygon points="330,232.5 470.0,285 330,337.5 190.0,285" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="330" y="285.0" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">r &lt; row ?</text>
+<rect x="700.0" y="254.0" width="220" height="62" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="810" y="285.0" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">return true</text>
+<polygon points="330,385.0 580.0,445 330,505.0 80.0,445" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="330" y="434.375" font-family="Arial, Segoe UI, sans-serif" font-size="17" text-anchor="middle" dominant-baseline="central">pos[r] == col или</text>
+<text x="330" y="455.625" font-family="Arial, Segoe UI, sans-serif" font-size="17" text-anchor="middle" dominant-baseline="central">|pos[r] - col| == row - r ?</text>
+<rect x="720.0" y="414.0" width="220" height="62" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="830" y="445.0" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">return false</text>
+<rect x="255.0" y="572.0" width="150" height="56" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="330" y="600.0" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">r++</text>
+<path d="M 330 81 L 330 122" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 330 178 L 330 232" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 470 285 L 700 285" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="510" y="272" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">нет</text>
+<path d="M 330 337 L 330 385" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="358" y="360" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">да</text>
+<path d="M 580 445 L 720 445" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="600" y="432" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">да</text>
+<path d="M 330 505 L 330 572" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="358" y="538" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">нет</text>
+<path d="M 255 600 L 70 600 L 70 285 L 190 285" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#arrow)"/>
+</svg>

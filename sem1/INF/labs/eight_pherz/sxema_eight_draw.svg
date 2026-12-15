@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="900" height="650" fill="#fff"/>
+<rect x="365.0" y="29.0" width="170" height="52" rx="26.0" ry="26.0" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="450" y="55.0" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">Начало</text>
+<rect x="240.0" y="116.0" width="420" height="68" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="450" y="138.75" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">Очистка экрана</text>
+<text x="450" y="161.25" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">(управляющие ANSI-последовательности)</text>
+<rect x="140.0" y="230.0" width="620" height="150" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="450" y="271.25" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">Для r = 0..N-1:</text>
+<text x="450" y="293.75" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">  для c = 0..N-1:</text>
+<text x="450" y="316.25" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">    вывод «Q », если pos[r] == c,</text>
+<text x="450" y="338.75" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">    иначе «. »; перевод строки</text>
+<rect x="270.0" y="431.0" width="360" height="68" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="450" y="453.75" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">Пауза 100 мс</text>
+<text x="450" y="476.25" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">(this_thread::sleep_for)</text>
+<rect x="365.0" y="544.0" width="170" height="52" rx="26.0" ry="26.0" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="450" y="570.0" font-family="Arial, Segoe UI, sans-serif" font-size="18" text-anchor="middle" dominant-baseline="central">Конец</text>
+<path d="M 450 81 L 450 116" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 450 184 L 450 230" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 450 380 L 450 431" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 450 499 L 450 544" fill="none" stroke="#000" stroke-width="2.2" marker-end="url(#arrow)"/>
+</svg>

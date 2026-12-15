@@ -52,8 +52,11 @@ void DeleteMatrix(int** m, int stroka)
 
 // Удаляет строку с номером k (нумерация с 1), возвращает новый массив.
 // Старый массив указателей освобождается, stroka уменьшается на 1.
+// При недопустимом номере строки возвращает nullptr, не изменяя массив.
 int** DeleteTask(int** m, int& stroka, int k)
 {
+    if (k < 1 || k > stroka)
+        return nullptr;
     int** res = new(nothrow) int*[stroka - 1];
     if (!res) return nullptr;      // старый массив при этом не тронут
     int r = 0;
@@ -74,6 +77,11 @@ int main()
     int stroka, stolbec;
     cout << "Введите количество строк и столбцов" << endl;
     cin >> stroka >> stolbec;
+    if (stroka < 1 || stolbec < 1)
+    {
+        cout << "Неверный размер массива" << endl;
+        return 1;
+    }
     int** matrix = CreateMatrix(stroka, stolbec);
     if (!matrix)
     {
@@ -88,7 +96,19 @@ int main()
     int k;
     cout << "Номер удаляемой строки ";
     cin >> k;
+    if (k < 1 || k > stroka)
+    {
+        cout << "Неверный номер строки" << endl;
+        DeleteMatrix(matrix, stroka);
+        return 1;
+    }
     int** result = DeleteTask(matrix, stroka, k);
+    if (!result)
+    {
+        cout << "Не удалось выделить память" << endl;
+        DeleteMatrix(matrix, stroka);
+        return 1;
+    }
     matrix = result;
 
     cout << "Массив после удаления строки:" << endl;
