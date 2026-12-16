@@ -19,17 +19,24 @@ double df(double x)
 int main()
 {
     double x0, x1;
+    int step = 0;
+
     x0 = 2;  // начальное приближение
+    cout << "Шаг " << step << ": x = " << x0 << endl;
 
     x1 = x0 - f(x0) / df(x0);  // первый шаг метода
+    step++;
+    cout << "Шаг " << step << ": x = " << x1 << endl;
 
     // Повторяем, пока соседние приближения не станут близки
     while (fabs(x1 - x0) > epsilon){
         x0 = x1;
         x1 = x0 - f(x0) / df(x0);  // касательная в точке x0 пересекает ось X в x1
+        step++;
+        cout << "Шаг " << step << ": x = " << x1 << endl;
     }
 
     // Выводим найденное приближение корня
-    cout << x1 << endl;
+    cout << "Корень: x = " << x1 << endl;
     return 0;
 }
