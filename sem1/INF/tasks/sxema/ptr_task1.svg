@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="347.9" height="760" viewBox="296.1 0 347.9 760">
+  <title>task1.cpp</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111111" />
+    </marker>
+  </defs>
+  <rect x="296.1" y="0" width="347.9" height="760" fill="#ffffff" />
+  <rect x="414" y="30" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="57" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало</text>
+  <line x1="470" y1="76" x2="470" y2="109" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="407.8" y="112" width="124.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="139" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int main()</text>
+  <rect x="403.6" y="194" width="132.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="221" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int a = 10;</text>
+  <line x1="470" y1="240" x2="470" y2="273" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="403.6" y="276" width="132.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="303" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int b = 20;</text>
+  <line x1="470" y1="322" x2="470" y2="355" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="403.6" y="358" width="132.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="385" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int&amp; r = a;</text>
+  <line x1="470" y1="404" x2="470" y2="437" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="440" width="112" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="467" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">r = b;</text>
+  <line x1="470" y1="486" x2="470" y2="519" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="522" width="112" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="549" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">r++;</text>
+  <line x1="470" y1="568" x2="470" y2="601" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="336.1" y="604" width="267.9" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="631" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">std::cout &lt;&lt; a &lt;&lt; &quot; &quot; &lt;&lt; b;</text>
+  <line x1="470" y1="158" x2="470" y2="191" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="686" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="713" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="650" x2="470" y2="683" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+</svg>

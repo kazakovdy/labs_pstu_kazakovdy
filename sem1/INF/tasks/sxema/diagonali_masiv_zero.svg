@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="789.5" height="1050.8" viewBox="182.6 0 789.5 1050.8">
+  <title>diagonali_masiv_zero.cpp</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111111" />
+    </marker>
+  </defs>
+  <rect x="182.6" y="0" width="789.5" height="1050.8" fill="#ffffff" />
+  <rect x="222.6" y="30" width="194.8" height="56" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-dasharray="7,4" />
+  <text x="234.6" y="56" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">#include &lt;iostream&gt;</text>
+  <text x="234.6" y="74" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">using namespace std;</text>
+  <rect x="414" y="140" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="167" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало</text>
+  <line x1="470" y1="186" x2="470" y2="219" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="407.8" y="222" width="124.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="249" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int main()</text>
+  <rect x="382.5" y="304" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="331" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">const int n = 7;</text>
+  <line x1="470" y1="350" x2="470" y2="383" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="358.9,386 581.1,386 609.1,408 581.1,430 358.9,430 330.9,408" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="413" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(int i = 0; i &lt; n; i++)</text>
+  <polygon points="358.9,468 581.1,468 609.1,490 581.1,512 358.9,512 330.9,490" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="495" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(int j = 0; j &lt; n; j++)</text>
+  <polygon points="346.3,550 593.7,550 621.7,572 593.7,594 346.3,594 318.3,572" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="577" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(i == j || n == i + j + 1)</text>
+  <polygon points="416.8,632 541.2,632 523.2,676 398.8,676" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="659" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; 0;</text>
+  <line x1="470" y1="596" x2="470" y2="629" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="619" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <polygon points="749.7,632 874.1,632 856.1,676 731.7,676" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="802.9" y="659" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; 1;</text>
+  <line x1="621.7" y1="572" x2="802.9" y2="572" stroke="#111111" stroke-width="1.8" />
+  <line x1="802.9" y1="572" x2="802.9" y2="629" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="712.3" y="564" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <line x1="470" y1="676" x2="470" y2="714" stroke="#111111" stroke-width="1.8" />
+  <line x1="802.9" y1="676" x2="802.9" y2="714" stroke="#111111" stroke-width="1.8" />
+  <line x1="802.9" y1="714" x2="470" y2="714" stroke="#111111" stroke-width="1.8" />
+  <circle cx="470" cy="714" r="2.6" fill="#111111" />
+  <line x1="470" y1="514" x2="470" y2="547" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="537" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="714" x2="470" y2="730" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="730" x2="930.1" y2="730" stroke="#111111" stroke-width="1.8" />
+  <line x1="930.1" y1="730" x2="930.1" y2="479" stroke="#111111" stroke-width="1.8" />
+  <line x1="930.1" y1="479" x2="611.1" y2="479" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="609.1" y1="501" x2="906.1" y2="501" stroke="#111111" stroke-width="1.8" />
+  <line x1="906.1" y1="501" x2="906.1" y2="744.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="906.1" y1="744.4" x2="470" y2="744.4" stroke="#111111" stroke-width="1.8" />
+  <text x="757.6" y="493" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="744.4" r="2.6" fill="#111111" />
+  <line x1="470" y1="746.4" x2="470" y2="779.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="404.1,782.4 553.9,782.4 535.9,826.4 386.1,826.4" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="809.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; endl;</text>
+  <line x1="470" y1="432" x2="470" y2="465" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="455" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="826.4" x2="470" y2="842.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="842.4" x2="930.1" y2="842.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="930.1" y1="842.4" x2="930.1" y2="397" stroke="#111111" stroke-width="1.8" />
+  <line x1="930.1" y1="397" x2="611.1" y2="397" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="609.1" y1="419" x2="906.1" y2="419" stroke="#111111" stroke-width="1.8" />
+  <line x1="906.1" y1="419" x2="906.1" y2="856.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="906.1" y1="856.8" x2="470" y2="856.8" stroke="#111111" stroke-width="1.8" />
+  <text x="757.6" y="411" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="856.8" r="2.6" fill="#111111" />
+  <line x1="470" y1="858.8" x2="470" y2="891.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="409.0" y="894.8" width="122.0" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="921.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return 0;</text>
+  <line x1="470" y1="268" x2="470" y2="301" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="976.8" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1003.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="940.8" x2="470" y2="973.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+</svg>
