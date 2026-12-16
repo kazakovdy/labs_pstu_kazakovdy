@@ -1,0 +1,1085 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1247.4" height="21763.2" viewBox="134.8 0 1247.4 21763.2">
+  <title>lab11_single.cpp</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111111" />
+    </marker>
+  </defs>
+  <rect x="134.8" y="0" width="1247.4" height="21763.2" fill="#ffffff" />
+  <rect x="222.6" y="30" width="194.8" height="326" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-dasharray="7,4" />
+  <text x="234.6" y="56" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">#include &lt;iostream&gt;</text>
+  <text x="234.6" y="74" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">#include &lt;fstream&gt;</text>
+  <text x="234.6" y="92" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">#ifdef _WIN32</text>
+  <text x="234.6" y="110" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">#include &lt;windows.h&gt;</text>
+  <text x="234.6" y="128" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">#endif</text>
+  <text x="234.6" y="146" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">#ifdef _WIN32</text>
+  <text x="234.6" y="164" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">#endif</text>
+  <text x="234.6" y="182" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">using namespace std;</text>
+  <text x="234.6" y="200" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">struct Node {</text>
+  <text x="234.6" y="218" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">    int key;</text>
+  <text x="234.6" y="236" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">    Node* next;</text>
+  <text x="234.6" y="254" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">};</text>
+  <text x="234.6" y="272" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">struct List {</text>
+  <text x="234.6" y="290" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">    Node* head;</text>
+  <text x="234.6" y="308" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">    Node* tail;</text>
+  <text x="234.6" y="326" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">    int size;</text>
+  <text x="234.6" y="344" text-anchor="start" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">};</text>
+  <rect x="375.3" y="410" width="189.5" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="437" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало createList</text>
+  <line x1="470" y1="456" x2="470" y2="489" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="378.3" y="492" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="519" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">List createList()</text>
+  <rect x="407.8" y="574" width="124.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="601" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">List list;</text>
+  <line x1="470" y1="620" x2="470" y2="653" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="365.6" y="656" width="208.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="683" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.head = nullptr;</text>
+  <line x1="470" y1="702" x2="470" y2="735" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="365.6" y="738" width="208.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="765" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.tail = nullptr;</text>
+  <line x1="470" y1="784" x2="470" y2="817" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="390.9" y="820" width="158.2" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="847" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.size = 0;</text>
+  <line x1="470" y1="866" x2="470" y2="899" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="396.4" y="902" width="147.3" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="929" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return list;</text>
+  <line x1="470" y1="538" x2="470" y2="571" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="984" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1011" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="948" x2="470" y2="981" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="387.9" y="1082" width="164.2" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1109" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало isEmpty</text>
+  <line x1="470" y1="1128" x2="470" y2="1161" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="323.4" y="1164" width="293.2" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1191" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">bool isEmpty(const List&amp; list)</text>
+  <rect x="328.8" y="1246" width="282.3" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1273" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return list.head == nullptr;</text>
+  <line x1="470" y1="1210" x2="470" y2="1243" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="1328" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1355" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="1292" x2="470" y2="1325" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="375.3" y="1426" width="189.5" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1453" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало addToBegin</text>
+  <line x1="470" y1="1472" x2="470" y2="1505" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="298.1" y="1508" width="343.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1535" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">void addToBegin(List&amp; list, int key)</text>
+  <rect x="281.2" y="1590" width="377.6" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1617" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* node = new Node{ key, list.head };</text>
+  <line x1="470" y1="1636" x2="470" y2="1669" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="378.3" y="1672" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1699" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.head = node;</text>
+  <line x1="470" y1="1718" x2="470" y2="1751" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="405.4,1754 534.6,1754 562.6,1776 534.6,1798 405.4,1798 377.4,1776" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1781" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(!list.tail)</text>
+  <rect x="378.3" y="1836" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1863" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.tail = node;</text>
+  <line x1="470" y1="1800" x2="470" y2="1833" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="1823" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="562.6" y1="1776" x2="624.6" y2="1776" stroke="#111111" stroke-width="1.8" />
+  <line x1="624.6" y1="1776" x2="624.6" y2="1918" stroke="#111111" stroke-width="1.8" />
+  <line x1="624.6" y1="1918" x2="470" y2="1918" stroke="#111111" stroke-width="1.8" />
+  <text x="593.6" y="1768" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="1918" r="2.6" fill="#111111" />
+  <line x1="470" y1="1920" x2="470" y2="1953" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="399.4" y="1956" width="141.3" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="1983" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.size++;</text>
+  <line x1="470" y1="1554" x2="470" y2="1587" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="2038" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="2065" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="2002" x2="470" y2="2035" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="383.7" y="2136" width="172.6" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="2163" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало addToEnd</text>
+  <line x1="470" y1="2182" x2="470" y2="2215" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="306.5" y="2218" width="327.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="2245" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">void addToEnd(List&amp; list, int key)</text>
+  <rect x="289.6" y="2300" width="360.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="2327" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* node = new Node{ key, nullptr };</text>
+  <line x1="470" y1="2346" x2="470" y2="2379" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="409.6,2382 530.4,2382 558.4,2404 530.4,2426 409.6,2426 381.6,2404" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="2409" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(list.tail)</text>
+  <rect x="352.9" y="2464" width="234.1" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="2491" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.tail-&gt;next = node;</text>
+  <line x1="470" y1="2428" x2="470" y2="2461" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="2451" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <rect x="697.1" y="2464" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="788.8" y="2491" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.head = node;</text>
+  <line x1="558.4" y1="2404" x2="788.8" y2="2404" stroke="#111111" stroke-width="1.8" />
+  <line x1="788.8" y1="2404" x2="788.8" y2="2461" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="673.6" y="2396" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <line x1="470" y1="2508" x2="470" y2="2546" stroke="#111111" stroke-width="1.8" />
+  <line x1="788.8" y1="2508" x2="788.8" y2="2546" stroke="#111111" stroke-width="1.8" />
+  <line x1="788.8" y1="2546" x2="470" y2="2546" stroke="#111111" stroke-width="1.8" />
+  <circle cx="470" cy="2546" r="2.6" fill="#111111" />
+  <line x1="470" y1="2548" x2="470" y2="2581" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="378.3" y="2584" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="2611" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.tail = node;</text>
+  <line x1="470" y1="2630" x2="470" y2="2663" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="399.4" y="2666" width="141.3" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="2693" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.size++;</text>
+  <line x1="470" y1="2264" x2="470" y2="2297" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="2748" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="2775" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="2712" x2="470" y2="2745" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="392.1" y="2846" width="155.7" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="2873" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало nodeAt</text>
+  <line x1="470" y1="2892" x2="470" y2="2925" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="277.0" y="2928" width="386.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="2955" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* nodeAt(const List&amp; list, int index)</text>
+  <polygon points="321.0,3010 619.0,3010 647.0,3032 619.0,3054 321.0,3054 293.0,3032" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="3037" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(index &lt; 1 || index &gt; list.size)</text>
+  <rect x="383.7" y="3092" width="172.6" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="3119" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return nullptr;</text>
+  <line x1="470" y1="3056" x2="470" y2="3089" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="3079" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="647.0" y1="3032" x2="709.0" y2="3032" stroke="#111111" stroke-width="1.8" />
+  <line x1="709.0" y1="3032" x2="709.0" y2="3174" stroke="#111111" stroke-width="1.8" />
+  <line x1="709.0" y1="3174" x2="470" y2="3174" stroke="#111111" stroke-width="1.8" />
+  <text x="678.0" y="3024" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="3174" r="2.6" fill="#111111" />
+  <line x1="470" y1="3176" x2="470" y2="3209" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="357.2" y="3212" width="225.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="3239" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* cur = list.head;</text>
+  <line x1="470" y1="3258" x2="470" y2="3291" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="342.1,3294 597.9,3294 625.9,3316 597.9,3338 342.1,3338 314.1,3316" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="3321" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(int i = 1; i &lt; index; i++)</text>
+  <rect x="382.5" y="3376" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="3403" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cur = cur-&gt;next;</text>
+  <line x1="470" y1="3340" x2="470" y2="3373" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="3363" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="3420" x2="470" y2="3436" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="3436" x2="681.9" y2="3436" stroke="#111111" stroke-width="1.8" />
+  <line x1="681.9" y1="3436" x2="681.9" y2="3305" stroke="#111111" stroke-width="1.8" />
+  <line x1="681.9" y1="3305" x2="627.9" y2="3305" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="625.9" y1="3327" x2="657.9" y2="3327" stroke="#111111" stroke-width="1.8" />
+  <line x1="657.9" y1="3327" x2="657.9" y2="3450.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="657.9" y1="3450.4" x2="470" y2="3450.4" stroke="#111111" stroke-width="1.8" />
+  <text x="641.9" y="3319" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="3450.4" r="2.6" fill="#111111" />
+  <line x1="470" y1="3452.4" x2="470" y2="3485.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="400.6" y="3488.4" width="138.8" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="3515.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return cur;</text>
+  <line x1="470" y1="2974" x2="470" y2="3007" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="3570.4" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="3597.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="3534.4" x2="470" y2="3567.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="375.3" y="3668.4" width="189.5" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="3695.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало addAtIndex</text>
+  <line x1="470" y1="3714.4" x2="470" y2="3747.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="251.7" y="3750.4" width="436.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="3777.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">bool addAtIndex(List&amp; list, int index, int key)</text>
+  <polygon points="304.1,3832.4 635.9,3832.4 663.9,3854.4 635.9,3876.4 304.1,3876.4 276.1,3854.4" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="3859.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(index &lt; 1 || index &gt; list.size + 1)</text>
+  <rect x="392.1" y="3914.4" width="155.7" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="3941.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return false;</text>
+  <line x1="470" y1="3878.4" x2="470" y2="3911.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="3901.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="663.9" y1="3854.4" x2="725.9" y2="3854.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="725.9" y1="3854.4" x2="725.9" y2="3996.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="725.9" y1="3996.4" x2="470" y2="3996.4" stroke="#111111" stroke-width="1.8" />
+  <text x="694.9" y="3846.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="3996.4" r="2.6" fill="#111111" />
+  <line x1="470" y1="3998.4" x2="470" y2="4031.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="405.4,4034.4 534.6,4034.4 562.6,4056.4 534.6,4078.4 405.4,4078.4 377.4,4056.4" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="4061.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(index == 1)</text>
+  <rect x="357.2" y="4116.4" width="225.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="4143.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">addToBegin(list, key);</text>
+  <line x1="470" y1="4162.4" x2="470" y2="4195.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="396.4" y="4198.4" width="147.3" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="4225.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return true;</text>
+  <line x1="470" y1="4080.4" x2="470" y2="4113.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="4103.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="562.6" y1="4056.4" x2="644.8" y2="4056.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="644.8" y1="4056.4" x2="644.8" y2="4280.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="644.8" y1="4280.4" x2="470" y2="4280.4" stroke="#111111" stroke-width="1.8" />
+  <text x="603.7" y="4048.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="4280.4" r="2.6" fill="#111111" />
+  <line x1="470" y1="4282.4" x2="470" y2="4315.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="354.7,4318.4 585.3,4318.4 613.3,4340.4 585.3,4362.4 354.7,4362.4 326.7,4340.4" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="4345.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(index == list.size + 1)</text>
+  <rect x="365.6" y="4400.4" width="208.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="4427.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">addToEnd(list, key);</text>
+  <line x1="470" y1="4446.4" x2="470" y2="4479.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="396.4" y="4482.4" width="147.3" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="4509.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return true;</text>
+  <line x1="470" y1="4364.4" x2="470" y2="4397.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="4387.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="613.3" y1="4340.4" x2="675.3" y2="4340.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="675.3" y1="4340.4" x2="675.3" y2="4564.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="675.3" y1="4564.4" x2="470" y2="4564.4" stroke="#111111" stroke-width="1.8" />
+  <text x="644.3" y="4332.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="4564.4" r="2.6" fill="#111111" />
+  <line x1="470" y1="4566.4" x2="470" y2="4599.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="293.9" y="4602.4" width="352.3" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="4629.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* prev = nodeAt(list, index - 1);</text>
+  <line x1="470" y1="4648.4" x2="470" y2="4681.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="277.0" y="4684.4" width="386.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="4711.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* node = new Node{ key, prev-&gt;next };</text>
+  <line x1="470" y1="4730.4" x2="470" y2="4763.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="374.0" y="4766.4" width="191.9" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="4793.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">prev-&gt;next = node;</text>
+  <line x1="470" y1="4812.4" x2="470" y2="4845.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="399.4" y="4848.4" width="141.3" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="4875.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.size++;</text>
+  <line x1="470" y1="4894.4" x2="470" y2="4927.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="396.4" y="4930.4" width="147.3" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="4957.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return true;</text>
+  <line x1="470" y1="3796.4" x2="470" y2="3829.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="5012.4" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="5039.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="4976.4" x2="470" y2="5009.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="358.4" y="5110.4" width="223.2" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="5137.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало addBeforeValue</text>
+  <line x1="470" y1="5156.4" x2="470" y2="5189.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="234.8" y="5192.4" width="470.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="5219.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">bool addBeforeValue(List&amp; list, int value, int key)</text>
+  <rect x="361.4" y="5274.4" width="217.2" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="5301.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* prev = nullptr;</text>
+  <line x1="470" y1="5320.4" x2="470" y2="5353.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="357.2" y="5356.4" width="225.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="5383.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* cur = list.head;</text>
+  <line x1="470" y1="5402.4" x2="470" y2="5435.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="346.3,5438.4 593.7,5438.4 621.7,5460.4 593.7,5482.4 346.3,5482.4 318.3,5460.4" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="5465.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(cur &amp;&amp; cur-&gt;key != value)</text>
+  <rect x="403.6" y="5520.4" width="132.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="5547.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">prev = cur;</text>
+  <line x1="470" y1="5566.4" x2="470" y2="5599.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="5602.4" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="5629.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cur = cur-&gt;next;</text>
+  <line x1="470" y1="5484.4" x2="470" y2="5517.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="5507.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="5646.4" x2="470" y2="5662.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="5662.4" x2="677.7" y2="5662.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="677.7" y1="5662.4" x2="677.7" y2="5449.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="677.7" y1="5449.4" x2="623.7" y2="5449.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="621.7" y1="5471.4" x2="653.7" y2="5471.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="653.7" y1="5471.4" x2="653.7" y2="5676.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="653.7" y1="5676.8" x2="470" y2="5676.8" stroke="#111111" stroke-width="1.8" />
+  <text x="637.7" y="5463.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="5676.8" r="2.6" fill="#111111" />
+  <line x1="470" y1="5678.8" x2="470" y2="5711.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="430.7,5714.8 509.3,5714.8 537.3,5736.8 509.3,5758.8 430.7,5758.8 402.7,5736.8" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="5741.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(!cur)</text>
+  <rect x="392.1" y="5796.8" width="155.7" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="5823.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return false;</text>
+  <line x1="470" y1="5760.8" x2="470" y2="5793.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="5783.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="537.3" y1="5736.8" x2="609.9" y2="5736.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="609.9" y1="5736.8" x2="609.9" y2="5878.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="609.9" y1="5878.8" x2="470" y2="5878.8" stroke="#111111" stroke-width="1.8" />
+  <text x="573.6" y="5728.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="5878.8" r="2.6" fill="#111111" />
+  <line x1="470" y1="5880.8" x2="470" y2="5913.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="306.5" y="5916.8" width="327.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="5943.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* node = new Node{ key, cur };</text>
+  <line x1="470" y1="5962.8" x2="470" y2="5995.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="430.7,5998.8 509.3,5998.8 537.3,6020.8 509.3,6042.8 430.7,6042.8 402.7,6020.8" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="6025.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(prev)</text>
+  <rect x="374.0" y="6080.8" width="191.9" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="6107.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">prev-&gt;next = node;</text>
+  <line x1="470" y1="6044.8" x2="470" y2="6077.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="6067.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <rect x="676.0" y="6080.8" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="767.7" y="6107.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.head = node;</text>
+  <line x1="537.3" y1="6020.8" x2="767.7" y2="6020.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="767.7" y1="6020.8" x2="767.7" y2="6077.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="652.5" y="6012.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <line x1="470" y1="6124.8" x2="470" y2="6162.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="767.7" y1="6124.8" x2="767.7" y2="6162.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="767.7" y1="6162.8" x2="470" y2="6162.8" stroke="#111111" stroke-width="1.8" />
+  <circle cx="470" cy="6162.8" r="2.6" fill="#111111" />
+  <line x1="470" y1="6164.8" x2="470" y2="6197.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="399.4" y="6200.8" width="141.3" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="6227.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.size++;</text>
+  <line x1="470" y1="6246.8" x2="470" y2="6279.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="396.4" y="6282.8" width="147.3" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="6309.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return true;</text>
+  <line x1="470" y1="5238.4" x2="470" y2="5271.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="6364.8" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="6391.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="6328.8" x2="470" y2="6361.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="362.6" y="6462.8" width="214.8" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="6489.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало addAfterValue</text>
+  <line x1="470" y1="6508.8" x2="470" y2="6541.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="239" y="6544.8" width="462" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="6571.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">bool addAfterValue(List&amp; list, int value, int key)</text>
+  <rect x="357.2" y="6626.8" width="225.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="6653.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* cur = list.head;</text>
+  <line x1="470" y1="6672.8" x2="470" y2="6705.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="346.3,6708.8 593.7,6708.8 621.7,6730.8 593.7,6752.8 346.3,6752.8 318.3,6730.8" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="6735.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(cur &amp;&amp; cur-&gt;key != value)</text>
+  <rect x="382.5" y="6790.8" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="6817.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cur = cur-&gt;next;</text>
+  <line x1="470" y1="6754.8" x2="470" y2="6787.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="6777.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="6834.8" x2="470" y2="6850.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="6850.8" x2="677.7" y2="6850.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="677.7" y1="6850.8" x2="677.7" y2="6719.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="677.7" y1="6719.8" x2="623.7" y2="6719.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="621.7" y1="6741.8" x2="653.7" y2="6741.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="653.7" y1="6741.8" x2="653.7" y2="6865.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="653.7" y1="6865.2" x2="470" y2="6865.2" stroke="#111111" stroke-width="1.8" />
+  <text x="637.7" y="6733.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="6865.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="6867.2" x2="470" y2="6900.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="430.7,6903.2 509.3,6903.2 537.3,6925.2 509.3,6947.2 430.7,6947.2 402.7,6925.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="6930.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(!cur)</text>
+  <rect x="392.1" y="6985.2" width="155.7" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="7012.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return false;</text>
+  <line x1="470" y1="6949.2" x2="470" y2="6982.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="6972.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="537.3" y1="6925.2" x2="609.9" y2="6925.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="609.9" y1="6925.2" x2="609.9" y2="7067.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="609.9" y1="7067.2" x2="470" y2="7067.2" stroke="#111111" stroke-width="1.8" />
+  <text x="573.6" y="6917.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="7067.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="7069.2" x2="470" y2="7102.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="281.2" y="7105.2" width="377.6" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="7132.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* node = new Node{ key, cur-&gt;next };</text>
+  <line x1="470" y1="7151.2" x2="470" y2="7184.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="378.3" y="7187.2" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="7214.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cur-&gt;next = node;</text>
+  <line x1="470" y1="7233.2" x2="470" y2="7266.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="380.0,7269.2 560.0,7269.2 588.0,7291.2 560.0,7313.2 380.0,7313.2 352.0,7291.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="7296.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(list.tail == cur)</text>
+  <rect x="378.3" y="7351.2" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="7378.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.tail = node;</text>
+  <line x1="470" y1="7315.2" x2="470" y2="7348.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="7338.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="588.0" y1="7291.2" x2="650.0" y2="7291.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="650.0" y1="7291.2" x2="650.0" y2="7433.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="650.0" y1="7433.2" x2="470" y2="7433.2" stroke="#111111" stroke-width="1.8" />
+  <text x="619.0" y="7283.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="7433.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="7435.2" x2="470" y2="7468.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="399.4" y="7471.2" width="141.3" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="7498.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.size++;</text>
+  <line x1="470" y1="7517.2" x2="470" y2="7550.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="396.4" y="7553.2" width="147.3" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="7580.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return true;</text>
+  <line x1="470" y1="6590.8" x2="470" y2="6623.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="7635.2" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="7662.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="7599.2" x2="470" y2="7632.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="358.4" y="7733.2" width="223.2" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="7760.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало removeByNumber</text>
+  <line x1="470" y1="7779.2" x2="470" y2="7812.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="268.5" y="7815.2" width="402.9" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="7842.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">bool removeByNumber(List&amp; list, int number)</text>
+  <polygon points="312.5,7897.2 627.5,7897.2 655.5,7919.2 627.5,7941.2 312.5,7941.2 284.5,7919.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="7924.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(number &lt; 1 || number &gt; list.size)</text>
+  <rect x="392.1" y="7979.2" width="155.7" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="8006.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return false;</text>
+  <line x1="470" y1="7943.2" x2="470" y2="7976.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="7966.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="655.5" y1="7919.2" x2="717.5" y2="7919.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="717.5" y1="7919.2" x2="717.5" y2="8061.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="717.5" y1="8061.2" x2="470" y2="8061.2" stroke="#111111" stroke-width="1.8" />
+  <text x="686.5" y="7911.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="8061.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="8063.2" x2="470" y2="8096.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="407.8" y="8099.2" width="124.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="8126.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* del;</text>
+  <line x1="470" y1="8145.2" x2="470" y2="8178.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="401.1,8181.2 538.9,8181.2 566.9,8203.2 538.9,8225.2 401.1,8225.2 373.1,8203.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="8208.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(number == 1)</text>
+  <rect x="382.5" y="8263.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="8290.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">del = list.head;</text>
+  <line x1="470" y1="8309.2" x2="470" y2="8342.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="357.2" y="8345.2" width="225.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="8372.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.head = del-&gt;next;</text>
+  <line x1="470" y1="8391.2" x2="470" y2="8424.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="405.4,8427.2 534.6,8427.2 562.6,8449.2 534.6,8471.2 405.4,8471.2 377.4,8449.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="8454.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(!list.head)</text>
+  <rect x="365.6" y="8509.2" width="208.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="8536.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.tail = nullptr;</text>
+  <line x1="470" y1="8473.2" x2="470" y2="8506.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="8496.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="562.6" y1="8449.2" x2="636.4" y2="8449.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="636.4" y1="8449.2" x2="636.4" y2="8591.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="636.4" y1="8591.2" x2="470" y2="8591.2" stroke="#111111" stroke-width="1.8" />
+  <text x="599.5" y="8441.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="8591.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="8227.2" x2="470" y2="8260.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="8250.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <rect x="692.8" y="8263.2" width="360.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="873.2" y="8290.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* prev = nodeAt(list, number - 1);</text>
+  <line x1="873.2" y1="8309.2" x2="873.2" y2="8342.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="781.5" y="8345.2" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="873.2" y="8372.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">del = prev-&gt;next;</text>
+  <line x1="873.2" y1="8391.2" x2="873.2" y2="8424.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="756.1" y="8427.2" width="234.1" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="873.2" y="8454.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">prev-&gt;next = del-&gt;next;</text>
+  <line x1="873.2" y1="8473.2" x2="873.2" y2="8506.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="783.2,8509.2 963.2,8509.2 991.2,8531.2 963.2,8553.2 783.2,8553.2 755.2,8531.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="873.2" y="8536.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(del == list.tail)</text>
+  <rect x="781.5" y="8591.2" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="873.2" y="8618.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.tail = prev;</text>
+  <line x1="873.2" y1="8555.2" x2="873.2" y2="8588.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="885.2" y="8578.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="991.2" y1="8531.2" x2="1053.2" y2="8531.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="1053.2" y1="8531.2" x2="1053.2" y2="8673.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="1053.2" y1="8673.2" x2="873.2" y2="8673.2" stroke="#111111" stroke-width="1.8" />
+  <text x="1022.2" y="8523.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="873.2" cy="8673.2" r="2.6" fill="#111111" />
+  <line x1="566.9" y1="8203.2" x2="873.2" y2="8203.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="873.2" y1="8203.2" x2="873.2" y2="8260.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="720.0" y="8195.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <line x1="470" y1="8591.2" x2="470" y2="8711.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="873.2" y1="8673.2" x2="873.2" y2="8711.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="873.2" y1="8711.2" x2="470" y2="8711.2" stroke="#111111" stroke-width="1.8" />
+  <circle cx="470" cy="8711.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="8713.2" x2="470" y2="8746.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="403.6" y="8749.2" width="132.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="8776.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">delete del;</text>
+  <line x1="470" y1="8795.2" x2="470" y2="8828.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="399.4" y="8831.2" width="141.3" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="8858.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.size--;</text>
+  <line x1="470" y1="8877.2" x2="470" y2="8910.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="396.4" y="8913.2" width="147.3" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="8940.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return true;</text>
+  <line x1="470" y1="7861.2" x2="470" y2="7894.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="8995.2" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="9022.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="8959.2" x2="470" y2="8992.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="354.2" y="9093.2" width="231.7" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="9120.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало removeFromIndex</text>
+  <line x1="470" y1="9139.2" x2="470" y2="9172.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="226.3" y="9175.2" width="487.3" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="9202.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int removeFromIndex(List&amp; list, int index, int count)</text>
+  <rect x="382.5" y="9257.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="9284.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int removed = 0;</text>
+  <line x1="470" y1="9303.2" x2="470" y2="9336.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="232.3,9339.2 707.7,9339.2 735.7,9361.2 707.7,9383.2 232.3,9383.2 204.3,9361.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="9366.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(removed &lt; count &amp;&amp; index &gt;= 1 &amp;&amp; index &lt;= list.size)</text>
+  <polygon points="329.4,9421.2 610.6,9421.2 638.6,9443.2 610.6,9465.2 329.4,9465.2 301.4,9443.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="9448.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(!removeByNumber(list, index))</text>
+  <rect x="414" y="9503.2" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="9530.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">break;</text>
+  <line x1="470" y1="9467.2" x2="470" y2="9500.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="9490.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="638.6" y1="9443.2" x2="700.6" y2="9443.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="700.6" y1="9443.2" x2="700.6" y2="9585.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="700.6" y1="9585.2" x2="470" y2="9585.2" stroke="#111111" stroke-width="1.8" />
+  <text x="669.6" y="9435.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="9585.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="9587.2" x2="470" y2="9620.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="407.8" y="9623.2" width="124.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="9650.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">removed++;</text>
+  <line x1="470" y1="9385.2" x2="470" y2="9418.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="9408.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="9667.2" x2="470" y2="9683.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="9683.2" x2="791.7" y2="9683.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="791.7" y1="9683.2" x2="791.7" y2="9350.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="791.7" y1="9350.2" x2="737.7" y2="9350.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="735.7" y1="9372.2" x2="767.7" y2="9372.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="767.7" y1="9372.2" x2="767.7" y2="9697.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="767.7" y1="9697.6" x2="470" y2="9697.6" stroke="#111111" stroke-width="1.8" />
+  <text x="751.7" y="9364.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="9697.6" r="2.6" fill="#111111" />
+  <line x1="470" y1="9699.6" x2="470" y2="9732.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="383.7" y="9735.6" width="172.6" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="9762.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return removed;</text>
+  <line x1="470" y1="9221.2" x2="470" y2="9254.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="9817.6" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="9844.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="9781.6" x2="470" y2="9814.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="366.8" y="9915.6" width="206.4" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="9942.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало addFromIndex</text>
+  <line x1="470" y1="9961.6" x2="470" y2="9994.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="222.1" y="9997.6" width="495.8" height="56" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="10021.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int addFromIndex(List&amp; list, int index, int count, int</text>
+  <text x="470" y="10039.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">startValue)</text>
+  <polygon points="249.2,10091.6 690.8,10091.6 718.8,10113.6 690.8,10135.6 249.2,10135.6 221.2,10113.6" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="10118.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(index &lt; 1 || index &gt; list.size + 1 || count &lt; 1)</text>
+  <rect x="409.0" y="10173.6" width="122.0" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="10200.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return 0;</text>
+  <line x1="470" y1="10137.6" x2="470" y2="10170.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="10160.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="718.8" y1="10113.6" x2="780.8" y2="10113.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="780.8" y1="10113.6" x2="780.8" y2="10255.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="780.8" y1="10255.6" x2="470" y2="10255.6" stroke="#111111" stroke-width="1.8" />
+  <text x="749.8" y="10105.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="10255.6" r="2.6" fill="#111111" />
+  <line x1="470" y1="10257.6" x2="470" y2="10290.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="390.9" y="10293.6" width="158.2" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="10320.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int added = 0;</text>
+  <line x1="470" y1="10339.6" x2="470" y2="10372.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="342.1,10375.6 597.9,10375.6 625.9,10397.6 597.9,10419.6 342.1,10419.6 314.1,10397.6" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="10402.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(int i = 0; i &lt; count; i++)</text>
+  <polygon points="261.9,10457.6 678.1,10457.6 706.1,10479.6 678.1,10501.6 261.9,10501.6 233.9,10479.6" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="10484.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(!addAtIndex(list, index + i, startValue + i))</text>
+  <rect x="414" y="10539.6" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="10566.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">break;</text>
+  <line x1="470" y1="10503.6" x2="470" y2="10536.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="10526.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="706.1" y1="10479.6" x2="768.1" y2="10479.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="768.1" y1="10479.6" x2="768.1" y2="10621.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="768.1" y1="10621.6" x2="470" y2="10621.6" stroke="#111111" stroke-width="1.8" />
+  <text x="737.1" y="10471.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="10621.6" r="2.6" fill="#111111" />
+  <line x1="470" y1="10623.6" x2="470" y2="10656.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="10659.6" width="112" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="10686.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">added++;</text>
+  <line x1="470" y1="10421.6" x2="470" y2="10454.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="10444.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="10703.6" x2="470" y2="10719.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="10719.6" x2="762.1" y2="10719.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="762.1" y1="10719.6" x2="762.1" y2="10386.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="762.1" y1="10386.6" x2="627.9" y2="10386.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="625.9" y1="10408.6" x2="738.1" y2="10408.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="738.1" y1="10408.6" x2="738.1" y2="10734" stroke="#111111" stroke-width="1.8" />
+  <line x1="738.1" y1="10734" x2="470" y2="10734" stroke="#111111" stroke-width="1.8" />
+  <text x="682.0" y="10400.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="10734" r="2.6" fill="#111111" />
+  <line x1="470" y1="10736" x2="470" y2="10769" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="392.1" y="10772" width="155.7" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="10799" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return added;</text>
+  <line x1="470" y1="10055.6" x2="470" y2="10088.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="10854" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="10881" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="10818" x2="470" y2="10851" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="379.5" y="10952" width="181.0" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="10979" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало printList</text>
+  <line x1="470" y1="10998" x2="470" y2="11031" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="315.0" y="11034" width="310.1" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="11061" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">void printList(const List&amp; list)</text>
+  <polygon points="392.7,11116 547.3,11116 575.3,11138 547.3,11160 392.7,11160 364.7,11138" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="11143" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(isEmpty(list))</text>
+  <polygon points="324.0,11198 634.0,11198 616.0,11242 306.0,11242" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="11225" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;Список пустой&quot; &lt;&lt; endl;</text>
+  <line x1="470" y1="11244" x2="470" y2="11277" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="11280" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="11307" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return;</text>
+  <line x1="470" y1="11162" x2="470" y2="11195" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="11185" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="575.3" y1="11138" x2="696.0" y2="11138" stroke="#111111" stroke-width="1.8" />
+  <line x1="696.0" y1="11138" x2="696.0" y2="11362" stroke="#111111" stroke-width="1.8" />
+  <line x1="696.0" y1="11362" x2="470" y2="11362" stroke="#111111" stroke-width="1.8" />
+  <text x="635.7" y="11130" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="11362" r="2.6" fill="#111111" />
+  <line x1="470" y1="11364" x2="470" y2="11397" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="266.1,11400 673.9,11400 701.9,11422 673.9,11444 266.1,11444 238.1,11422" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="11427" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(Node* cur = list.head; cur; cur = cur-&gt;next)</text>
+  <polygon points="357.7,11482 600.3,11482 582.3,11526 339.7,11526" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="11509" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; cur-&gt;key &lt;&lt; &quot; &quot;;</text>
+  <line x1="470" y1="11446" x2="470" y2="11479" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="11469" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="11526" x2="470" y2="11542" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="11542" x2="757.9" y2="11542" stroke="#111111" stroke-width="1.8" />
+  <line x1="757.9" y1="11542" x2="757.9" y2="11411" stroke="#111111" stroke-width="1.8" />
+  <line x1="757.9" y1="11411" x2="703.9" y2="11411" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="701.9" y1="11433" x2="733.9" y2="11433" stroke="#111111" stroke-width="1.8" />
+  <line x1="733.9" y1="11433" x2="733.9" y2="11556.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="733.9" y1="11556.4" x2="470" y2="11556.4" stroke="#111111" stroke-width="1.8" />
+  <text x="717.9" y="11425" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="11556.4" r="2.6" fill="#111111" />
+  <line x1="470" y1="11558.4" x2="470" y2="11591.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="243.8,11594.4 714.2,11594.4 696.2,11638.4 225.8,11638.4" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="11621.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;(элементов: &quot; &lt;&lt; list.size &lt;&lt; &quot;)&quot; &lt;&lt; endl;</text>
+  <line x1="470" y1="11080" x2="470" y2="11113" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="11676.4" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="11703.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="11640.4" x2="470" y2="11673.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="383.7" y="11774.4" width="172.6" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="11801.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало sortList</text>
+  <line x1="470" y1="11820.4" x2="470" y2="11853.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="277.0" y="11856.4" width="386.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="11883.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">void sortList(List&amp; list, bool ascending)</text>
+  <polygon points="321.0,11938.4 619.0,11938.4 647.0,11960.4 619.0,11982.4 321.0,11982.4 293.0,11960.4" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="11965.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(!list.head || !list.head-&gt;next)</text>
+  <rect x="414" y="12020.4" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="12047.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return;</text>
+  <line x1="470" y1="11984.4" x2="470" y2="12017.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="12007.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="647.0" y1="11960.4" x2="709.0" y2="11960.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="709.0" y1="11960.4" x2="709.0" y2="12102.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="709.0" y1="12102.4" x2="470" y2="12102.4" stroke="#111111" stroke-width="1.8" />
+  <text x="678.0" y="11952.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="12102.4" r="2.6" fill="#111111" />
+  <line x1="470" y1="12104.4" x2="470" y2="12137.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="352.9" y="12140.4" width="234.1" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="12167.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* sorted = nullptr;</text>
+  <line x1="470" y1="12186.4" x2="470" y2="12219.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="357.2" y="12222.4" width="225.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="12249.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* cur = list.head;</text>
+  <line x1="470" y1="12268.4" x2="470" y2="12301.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="434.9,12304.4 505.1,12304.4 533.1,12326.4 505.1,12348.4 434.9,12348.4 406.9,12326.4" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="12331.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(cur)</text>
+  <rect x="352.9" y="12386.4" width="234.1" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="12413.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* next = cur-&gt;next;</text>
+  <line x1="470" y1="12432.4" x2="470" y2="12465.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="361.4" y="12468.4" width="217.2" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="12495.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* prev = nullptr;</text>
+  <line x1="470" y1="12514.4" x2="470" y2="12547.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="378.3" y="12550.4" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="12577.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* p = sorted;</text>
+  <line x1="470" y1="12596.4" x2="470" y2="12629.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="202.8,12632.4 737.2,12632.4 765.2,12654.4 737.2,12676.4 202.8,12676.4 174.8,12654.4" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="12659.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(p &amp;&amp; (ascending ? p-&gt;key &lt;= cur-&gt;key : p-&gt;key &gt;= cur-&gt;key))</text>
+  <rect x="412.0" y="12714.4" width="116.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="12741.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">prev = p;</text>
+  <line x1="470" y1="12760.4" x2="470" y2="12793.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="399.4" y="12796.4" width="141.3" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="12823.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">p = p-&gt;next;</text>
+  <line x1="470" y1="12678.4" x2="470" y2="12711.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="12701.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="12840.4" x2="470" y2="12856.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="12856.4" x2="821.2" y2="12856.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="821.2" y1="12856.4" x2="821.2" y2="12643.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="821.2" y1="12643.4" x2="767.2" y2="12643.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="765.2" y1="12665.4" x2="797.2" y2="12665.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="797.2" y1="12665.4" x2="797.2" y2="12870.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="797.2" y1="12870.8" x2="470" y2="12870.8" stroke="#111111" stroke-width="1.8" />
+  <text x="781.2" y="12657.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="12870.8" r="2.6" fill="#111111" />
+  <line x1="470" y1="12872.8" x2="470" y2="12905.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="390.9" y="12908.8" width="158.2" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="12935.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cur-&gt;next = p;</text>
+  <line x1="470" y1="12954.8" x2="470" y2="12987.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="430.7,12990.8 509.3,12990.8 537.3,13012.8 509.3,13034.8 430.7,13034.8 402.7,13012.8" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="13017.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(prev)</text>
+  <rect x="378.3" y="13072.8" width="183.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="13099.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">prev-&gt;next = cur;</text>
+  <line x1="470" y1="13036.8" x2="470" y2="13069.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="13059.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <rect x="671.7" y="13072.8" width="149.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="746.6" y="13099.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">sorted = cur;</text>
+  <line x1="537.3" y1="13012.8" x2="746.6" y2="13012.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="746.6" y1="13012.8" x2="746.6" y2="13069.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="642.0" y="13004.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <line x1="470" y1="13116.8" x2="470" y2="13154.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="746.6" y1="13116.8" x2="746.6" y2="13154.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="746.6" y1="13154.8" x2="470" y2="13154.8" stroke="#111111" stroke-width="1.8" />
+  <circle cx="470" cy="13154.8" r="2.6" fill="#111111" />
+  <line x1="470" y1="13156.8" x2="470" y2="13189.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="403.6" y="13192.8" width="132.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="13219.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cur = next;</text>
+  <line x1="470" y1="12350.4" x2="470" y2="12383.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="12373.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="13236.8" x2="470" y2="13252.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="13252.8" x2="877.5" y2="13252.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="877.5" y1="13252.8" x2="877.5" y2="12315.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="877.5" y1="12315.4" x2="535.1" y2="12315.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="533.1" y1="12337.4" x2="853.5" y2="12337.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="853.5" y1="12337.4" x2="853.5" y2="13267.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="853.5" y1="13267.2" x2="470" y2="13267.2" stroke="#111111" stroke-width="1.8" />
+  <text x="693.3" y="12329.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="13267.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="13269.2" x2="470" y2="13302.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="369.8" y="13305.2" width="200.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="13332.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.head = sorted;</text>
+  <line x1="470" y1="13351.2" x2="470" y2="13384.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="369.8" y="13387.2" width="200.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="13414.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.tail = sorted;</text>
+  <line x1="470" y1="13433.2" x2="470" y2="13466.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="384.3,13469.2 555.7,13469.2 583.7,13491.2 555.7,13513.2 384.3,13513.2 356.3,13491.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="13496.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(list.tail-&gt;next)</text>
+  <rect x="331.8" y="13551.2" width="276.3" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="13578.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.tail = list.tail-&gt;next;</text>
+  <line x1="470" y1="13515.2" x2="470" y2="13548.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="13538.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="13595.2" x2="470" y2="13611.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="13611.2" x2="664.2" y2="13611.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="664.2" y1="13611.2" x2="664.2" y2="13480.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="664.2" y1="13480.2" x2="585.7" y2="13480.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="583.7" y1="13502.2" x2="640.2" y2="13502.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="640.2" y1="13502.2" x2="640.2" y2="13625.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="640.2" y1="13625.6" x2="470" y2="13625.6" stroke="#111111" stroke-width="1.8" />
+  <text x="612.0" y="13494.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="13625.6" r="2.6" fill="#111111" />
+  <line x1="470" y1="11902.4" x2="470" y2="11935.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="13663.6" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="13690.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="13627.6" x2="470" y2="13660.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="371.0" y="13761.6" width="197.9" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="13788.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало destroyList</text>
+  <line x1="470" y1="13807.6" x2="470" y2="13840.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="331.8" y="13843.6" width="276.3" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="13870.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">void destroyList(List&amp; list)</text>
+  <rect x="357.2" y="13925.6" width="225.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="13952.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* cur = list.head;</text>
+  <line x1="470" y1="13971.6" x2="470" y2="14004.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="434.9,14007.6 505.1,14007.6 533.1,14029.6 505.1,14051.6 434.9,14051.6 406.9,14029.6" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14034.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(cur)</text>
+  <rect x="352.9" y="14089.6" width="234.1" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14116.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">Node* next = cur-&gt;next;</text>
+  <line x1="470" y1="14135.6" x2="470" y2="14168.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="403.6" y="14171.6" width="132.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14198.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">delete cur;</text>
+  <line x1="470" y1="14217.6" x2="470" y2="14250.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="403.6" y="14253.6" width="132.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14280.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cur = next;</text>
+  <line x1="470" y1="14053.6" x2="470" y2="14086.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="14076.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="14297.6" x2="470" y2="14313.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="14313.6" x2="643.1" y2="14313.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="643.1" y1="14313.6" x2="643.1" y2="14018.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="643.1" y1="14018.6" x2="535.1" y2="14018.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="533.1" y1="14040.6" x2="619.1" y2="14040.6" stroke="#111111" stroke-width="1.8" />
+  <line x1="619.1" y1="14040.6" x2="619.1" y2="14328" stroke="#111111" stroke-width="1.8" />
+  <line x1="619.1" y1="14328" x2="470" y2="14328" stroke="#111111" stroke-width="1.8" />
+  <text x="576.1" y="14032.6" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="14328" r="2.6" fill="#111111" />
+  <line x1="470" y1="14330" x2="470" y2="14363" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="365.6" y="14366" width="208.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14393" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.head = nullptr;</text>
+  <line x1="470" y1="14412" x2="470" y2="14445" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="365.6" y="14448" width="208.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14475" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.tail = nullptr;</text>
+  <line x1="470" y1="14494" x2="470" y2="14527" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="390.9" y="14530" width="158.2" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14557" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">list.size = 0;</text>
+  <line x1="470" y1="13889.6" x2="470" y2="13922.6" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="14612" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14639" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="14576" x2="470" y2="14609" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="375.3" y="14710" width="189.5" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14737" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало saveToFile</text>
+  <line x1="470" y1="14756" x2="470" y2="14789" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="217.9" y="14792" width="504.2" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14819" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">bool saveToFile(const List&amp; list, const char* fileName)</text>
+  <rect x="352.9" y="14874" width="234.1" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14901" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">ofstream out(fileName);</text>
+  <line x1="470" y1="14920" x2="470" y2="14953" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="430.7,14956 509.3,14956 537.3,14978 509.3,15000 430.7,15000 402.7,14978" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="14983" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(!out)</text>
+  <rect x="392.1" y="15038" width="155.7" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="15065" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return false;</text>
+  <line x1="470" y1="15002" x2="470" y2="15035" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="15025" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="537.3" y1="14978" x2="609.9" y2="14978" stroke="#111111" stroke-width="1.8" />
+  <line x1="609.9" y1="14978" x2="609.9" y2="15120" stroke="#111111" stroke-width="1.8" />
+  <line x1="609.9" y1="15120" x2="470" y2="15120" stroke="#111111" stroke-width="1.8" />
+  <text x="573.6" y="14970" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="15120" r="2.6" fill="#111111" />
+  <line x1="470" y1="15122" x2="470" y2="15155" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="266.1,15158 673.9,15158 701.9,15180 673.9,15202 266.1,15202 238.1,15180" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="15185" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(Node* cur = list.head; cur; cur = cur-&gt;next)</text>
+  <polygon points="357.7,15240 600.3,15240 582.3,15284 339.7,15284" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="15267" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">out &lt;&lt; cur-&gt;key &lt;&lt; &quot;\n&quot;;</text>
+  <line x1="470" y1="15204" x2="470" y2="15237" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="15227" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="15284" x2="470" y2="15300" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="15300" x2="757.9" y2="15300" stroke="#111111" stroke-width="1.8" />
+  <line x1="757.9" y1="15300" x2="757.9" y2="15169" stroke="#111111" stroke-width="1.8" />
+  <line x1="757.9" y1="15169" x2="703.9" y2="15169" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="701.9" y1="15191" x2="733.9" y2="15191" stroke="#111111" stroke-width="1.8" />
+  <line x1="733.9" y1="15191" x2="733.9" y2="15314.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="733.9" y1="15314.4" x2="470" y2="15314.4" stroke="#111111" stroke-width="1.8" />
+  <text x="717.9" y="15183" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="15314.4" r="2.6" fill="#111111" />
+  <line x1="470" y1="15316.4" x2="470" y2="15349.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="396.4" y="15352.4" width="147.3" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="15379.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return true;</text>
+  <line x1="470" y1="14838" x2="470" y2="14871" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="15434.4" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="15461.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="15398.4" x2="470" y2="15431.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="366.8" y="15532.4" width="206.4" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="15559.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало loadFromFile</text>
+  <line x1="470" y1="15578.4" x2="470" y2="15611.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="234.8" y="15614.4" width="470.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="15641.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">bool loadFromFile(List&amp; list, const char* fileName)</text>
+  <rect x="357.2" y="15696.4" width="225.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="15723.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">ifstream in(fileName);</text>
+  <line x1="470" y1="15742.4" x2="470" y2="15775.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="434.9,15778.4 505.1,15778.4 533.1,15800.4 505.1,15822.4 434.9,15822.4 406.9,15800.4" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="15805.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(!in)</text>
+  <rect x="392.1" y="15860.4" width="155.7" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="15887.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return false;</text>
+  <line x1="470" y1="15824.4" x2="470" y2="15857.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="15847.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="533.1" y1="15800.4" x2="609.9" y2="15800.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="609.9" y1="15800.4" x2="609.9" y2="15942.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="609.9" y1="15942.4" x2="470" y2="15942.4" stroke="#111111" stroke-width="1.8" />
+  <text x="571.5" y="15792.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="15942.4" r="2.6" fill="#111111" />
+  <line x1="470" y1="15944.4" x2="470" y2="15977.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="374.0" y="15980.4" width="191.9" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16007.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">destroyList(list);</text>
+  <line x1="470" y1="16026.4" x2="470" y2="16059.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="16062.4" width="112" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16089.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int key;</text>
+  <line x1="470" y1="16108.4" x2="470" y2="16141.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="409.6,16144.4 530.4,16144.4 558.4,16166.4 530.4,16188.4 409.6,16188.4 381.6,16166.4" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16171.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(in &gt;&gt; key)</text>
+  <rect x="365.6" y="16226.4" width="208.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16253.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">addToEnd(list, key);</text>
+  <line x1="470" y1="16190.4" x2="470" y2="16223.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="16213.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="16270.4" x2="470" y2="16286.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="16286.4" x2="630.4" y2="16286.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="630.4" y1="16286.4" x2="630.4" y2="16155.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="630.4" y1="16155.4" x2="560.4" y2="16155.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="558.4" y1="16177.4" x2="606.4" y2="16177.4" stroke="#111111" stroke-width="1.8" />
+  <line x1="606.4" y1="16177.4" x2="606.4" y2="16300.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="606.4" y1="16300.8" x2="470" y2="16300.8" stroke="#111111" stroke-width="1.8" />
+  <text x="582.4" y="16169.4" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="16300.8" r="2.6" fill="#111111" />
+  <line x1="470" y1="16302.8" x2="470" y2="16335.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="396.4" y="16338.8" width="147.3" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16365.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return true;</text>
+  <line x1="470" y1="15660.4" x2="470" y2="15693.4" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="16420.8" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16447.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="16384.8" x2="470" y2="16417.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="16518.8" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16545.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">начало</text>
+  <line x1="470" y1="16564.8" x2="470" y2="16597.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="407.8" y="16600.8" width="124.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16627.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int main()</text>
+  <rect x="369.8" y="16682.8" width="200.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16709.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">SetConsoleCP(1251);</text>
+  <line x1="470" y1="16728.8" x2="470" y2="16761.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="344.5" y="16764.8" width="251" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16791.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">SetConsoleOutputCP(1251);</text>
+  <line x1="470" y1="16810.8" x2="470" y2="16843.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="277.0" y="16846.8" width="386.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16873.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">const char* fileName = &quot;singly_list.txt&quot;;</text>
+  <line x1="470" y1="16892.8" x2="470" y2="16925.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="252.2,16928.8 705.8,16928.8 687.8,16972.8 234.2,16972.8" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="16955.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;===== ОДНОСВЯЗНЫЙ СПИСОК =====&quot; &lt;&lt; endl;</text>
+  <line x1="470" y1="16974.8" x2="470" y2="17007.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="344.5" y="17010.8" width="251" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17037.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">List list = createList();</text>
+  <line x1="470" y1="17056.8" x2="470" y2="17089.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="273.3,17092.8 684.7,17092.8 666.7,17136.8 255.3,17136.8" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17119.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;1) Пустой список после создания: &quot;;</text>
+  <line x1="470" y1="17138.8" x2="470" y2="17171.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="17174.8" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17201.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="17220.8" x2="470" y2="17253.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="321.0,17256.8 619.0,17256.8 647.0,17278.8 619.0,17300.8 321.0,17300.8 293.0,17278.8" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17283.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(int k : { 10, 20, 30, 40, 50 })</text>
+  <rect x="374.0" y="17338.8" width="191.9" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17365.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">addToEnd(list, k);</text>
+  <line x1="470" y1="17302.8" x2="470" y2="17335.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="17325.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="470" y1="17382.8" x2="470" y2="17398.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="470" y1="17398.8" x2="703.0" y2="17398.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="703.0" y1="17398.8" x2="703.0" y2="17267.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="703.0" y1="17267.8" x2="649.0" y2="17267.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="647.0" y1="17289.8" x2="679.0" y2="17289.8" stroke="#111111" stroke-width="1.8" />
+  <line x1="679.0" y1="17289.8" x2="679.0" y2="17413.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="679.0" y1="17413.2" x2="470" y2="17413.2" stroke="#111111" stroke-width="1.8" />
+  <text x="663.0" y="17281.8" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="17413.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="17415.2" x2="470" y2="17448.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="319.7,17451.2 638.3,17451.2 620.3,17495.2 301.7,17495.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17478.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;2) Заполнили в конец: &quot;;</text>
+  <line x1="470" y1="17497.2" x2="470" y2="17530.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="17533.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17560.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="17579.2" x2="470" y2="17612.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="365.6" y="17615.2" width="208.8" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17642.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">addToBegin(list, 5);</text>
+  <line x1="470" y1="17661.2" x2="470" y2="17694.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="311.3,17697.2 646.7,17697.2 628.7,17741.2 293.3,17741.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17724.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;3) Добавили 5 в начало: &quot;;</text>
+  <line x1="470" y1="17743.2" x2="470" y2="17776.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="17779.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17806.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="17825.2" x2="470" y2="17858.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="369.8" y="17861.2" width="200.4" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17888.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">addToEnd(list, 60);</text>
+  <line x1="470" y1="17907.2" x2="470" y2="17940.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="311.3,17943.2 646.7,17943.2 628.7,17987.2 293.3,17987.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="17970.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;4) Добавили 60 в конец: &quot;;</text>
+  <line x1="470" y1="17989.2" x2="470" y2="18022.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="18025.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="18052.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="18071.2" x2="470" y2="18104.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="350.5,18107.2 589.5,18107.2 617.5,18129.2 589.5,18151.2 350.5,18151.2 322.5,18129.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="18134.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(addAtIndex(list, 3, 99))</text>
+  <polygon points="290.2,18189.2 667.8,18189.2 649.8,18233.2 272.2,18233.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="18216.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;5) Добавили 99 по индексу 3: &quot;;</text>
+  <line x1="470" y1="18153.2" x2="470" y2="18186.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="18176.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <polygon points="795.8,18189.2 1198.7,18189.2 1180.7,18233.2 777.8,18233.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="988.3" y="18216.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;5) Индекс 3 недопустим, список: &quot;;</text>
+  <line x1="617.5" y1="18129.2" x2="988.3" y2="18129.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="988.3" y1="18129.2" x2="988.3" y2="18186.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="802.9" y="18121.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <line x1="470" y1="18233.2" x2="470" y2="18271.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="988.3" y1="18233.2" x2="988.3" y2="18271.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="988.3" y1="18271.2" x2="470" y2="18271.2" stroke="#111111" stroke-width="1.8" />
+  <circle cx="470" cy="18271.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="18273.2" x2="470" y2="18306.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="18309.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="18336.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="18355.2" x2="470" y2="18388.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="329.4,18391.2 610.6,18391.2 638.6,18413.2 610.6,18435.2 329.4,18435.2 301.4,18413.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="18418.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(addBeforeValue(list, 30, 77))</text>
+  <polygon points="264.9,18473.2 693.1,18473.2 675.1,18517.2 246.9,18517.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="18500.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;6) Добавили 77 перед элементом 30: &quot;;</text>
+  <line x1="470" y1="18437.2" x2="470" y2="18470.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="18460.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <polygon points="821.1,18473.2 1190.3,18473.2 1172.3,18517.2 803.1,18517.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="996.7" y="18500.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;6) Элемента 30 нет, список: &quot;;</text>
+  <line x1="638.6" y1="18413.2" x2="996.7" y2="18413.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="996.7" y1="18413.2" x2="996.7" y2="18470.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="817.7" y="18405.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <line x1="470" y1="18517.2" x2="470" y2="18555.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="996.7" y1="18517.2" x2="996.7" y2="18555.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="996.7" y1="18555.2" x2="470" y2="18555.2" stroke="#111111" stroke-width="1.8" />
+  <circle cx="470" cy="18555.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="18557.2" x2="470" y2="18590.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="18593.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="18620.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="18639.2" x2="470" y2="18672.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="333.6,18675.2 606.4,18675.2 634.4,18697.2 606.4,18719.2 333.6,18719.2 305.6,18697.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="18702.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(addAfterValue(list, 30, 55))</text>
+  <polygon points="269.1,18757.2 688.9,18757.2 670.9,18801.2 251.1,18801.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="18784.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;7) Добавили 55 после элемента 30: &quot;;</text>
+  <line x1="470" y1="18721.2" x2="470" y2="18754.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="18744.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <polygon points="816.9,18757.2 1186.1,18757.2 1168.1,18801.2 798.9,18801.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="992.5" y="18784.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;7) Элемента 30 нет, список: &quot;;</text>
+  <line x1="634.4" y1="18697.2" x2="992.5" y2="18697.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="992.5" y1="18697.2" x2="992.5" y2="18754.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="813.4" y="18689.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <line x1="470" y1="18801.2" x2="470" y2="18839.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="992.5" y1="18801.2" x2="992.5" y2="18839.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="992.5" y1="18839.2" x2="470" y2="18839.2" stroke="#111111" stroke-width="1.8" />
+  <circle cx="470" cy="18839.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="18841.2" x2="470" y2="18874.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="18877.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="18904.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="18923.2" x2="470" y2="18956.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="361.4" y="18959.2" width="217.2" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="18986.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">sortList(list, true);</text>
+  <line x1="470" y1="19005.2" x2="470" y2="19038.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="248,19041.2 710,19041.2 692,19085.2 230,19085.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19068.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;8) Сортировка вставкой по возрастанию: &quot;;</text>
+  <line x1="470" y1="19087.2" x2="470" y2="19120.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="19123.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19150.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="19169.2" x2="470" y2="19202.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="357.2" y="19205.2" width="225.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19232.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">sortList(list, false);</text>
+  <line x1="470" y1="19251.2" x2="470" y2="19284.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="260.7,19287.2 697.3,19287.2 679.3,19331.2 242.7,19331.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19314.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;9) Сортировка вставкой по убыванию: &quot;;</text>
+  <line x1="470" y1="19333.2" x2="470" y2="19366.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="19369.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19396.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="19415.2" x2="470" y2="19448.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="272.8" y="19451.2" width="394.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19478.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int removed = removeFromIndex(list, 2, 3);</text>
+  <line x1="470" y1="19497.2" x2="470" y2="19530.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="214.2,19533.2 743.8,19533.2 725.8,19589.2 196.2,19589.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19557.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;10) Удалили &quot; &lt;&lt; removed &lt;&lt; &quot; элементов с индекса</text>
+  <text x="470" y="19575.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">2: &quot;;</text>
+  <line x1="470" y1="19591.2" x2="470" y2="19624.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="19627.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19654.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="19673.2" x2="470" y2="19706.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="272.8" y="19709.2" width="394.5" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19736.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int added = addFromIndex(list, 2, 3, 900);</text>
+  <line x1="470" y1="19755.2" x2="470" y2="19788.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="210.0,19791.2 748.0,19791.2 730.0,19847.2 192.0,19847.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19815.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;11) Добавили &quot; &lt;&lt; added &lt;&lt; &quot; элементов с индекса 2</text>
+  <text x="470" y="19833.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(900, 901, 902): &quot;;</text>
+  <line x1="470" y1="19849.2" x2="470" y2="19882.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="19885.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19912.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="19931.2" x2="470" y2="19964.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="386.7" y="19967.2" width="166.6" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="19994.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">int number = 3;</text>
+  <line x1="470" y1="20013.2" x2="470" y2="20046.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="329.4,20049.2 610.6,20049.2 638.6,20071.2 610.6,20093.2 329.4,20093.2 301.4,20071.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="20076.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(removeByNumber(list, number))</text>
+  <polygon points="248,20131.2 710,20131.2 692,20175.2 230,20175.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="20158.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;12) Удалили элемент №&quot; &lt;&lt; number &lt;&lt; &quot;: &quot;;</text>
+  <line x1="470" y1="20095.2" x2="470" y2="20128.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="20118.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <polygon points="838,20131.2 1342.2,20131.2 1324.2,20175.2 820,20175.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="1081.1" y="20158.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;12) Элемента №&quot; &lt;&lt; number &lt;&lt; &quot; нет, список: &quot;;</text>
+  <line x1="638.6" y1="20071.2" x2="1081.1" y2="20071.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="1081.1" y1="20071.2" x2="1081.1" y2="20128.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="859.8" y="20063.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <line x1="470" y1="20175.2" x2="470" y2="20213.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="1081.1" y1="20175.2" x2="1081.1" y2="20213.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="1081.1" y1="20213.2" x2="470" y2="20213.2" stroke="#111111" stroke-width="1.8" />
+  <circle cx="470" cy="20213.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="20215.2" x2="470" y2="20248.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="20251.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="20278.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="20297.2" x2="470" y2="20330.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="395.1" y="20333.2" width="149.7" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="20360.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">number = 100;</text>
+  <line x1="470" y1="20379.2" x2="470" y2="20412.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="325.2,20415.2 614.8,20415.2 642.8,20437.2 614.8,20459.2 325.2,20459.2 297.2,20437.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="20442.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(!removeByNumber(list, number))</text>
+  <polygon points="222.7,20497.2 735.3,20497.2 717.3,20553.2 204.7,20553.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="20521.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;13) Элемента №&quot; &lt;&lt; number &lt;&lt; &quot; в списке нет&quot; &lt;&lt;</text>
+  <text x="470" y="20539.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">endl;</text>
+  <line x1="470" y1="20461.2" x2="470" y2="20494.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="20484.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <line x1="642.8" y1="20437.2" x2="797.3" y2="20437.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="797.3" y1="20437.2" x2="797.3" y2="20591.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="797.3" y1="20591.2" x2="470" y2="20591.2" stroke="#111111" stroke-width="1.8" />
+  <text x="720.1" y="20429.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <circle cx="470" cy="20591.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="20593.2" x2="470" y2="20626.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="337.8,20629.2 602.2,20629.2 630.2,20651.2 602.2,20673.2 337.8,20673.2 309.8,20651.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="20656.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(saveToFile(list, fileName))</text>
+  <polygon points="218.5,20711.2 739.5,20711.2 721.5,20755.2 200.5,20755.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="20738.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;14) Список записан в файл &quot; &lt;&lt; fileName &lt;&lt; endl;</text>
+  <line x1="470" y1="20675.2" x2="470" y2="20708.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="20698.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <polygon points="867.5,20711.2 1270.5,20711.2 1252.5,20755.2 849.5,20755.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="1060" y="20738.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;14) Ошибка записи в файл&quot; &lt;&lt; endl;</text>
+  <line x1="630.2" y1="20651.2" x2="1060" y2="20651.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="1060" y1="20651.2" x2="1060" y2="20708.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="845.1" y="20643.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <line x1="470" y1="20755.2" x2="470" y2="20793.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="1060" y1="20755.2" x2="1060" y2="20793.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="1060" y1="20793.2" x2="470" y2="20793.2" stroke="#111111" stroke-width="1.8" />
+  <circle cx="470" cy="20793.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="20795.2" x2="470" y2="20828.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="374.0" y="20831.2" width="191.9" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="20858.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">destroyList(list);</text>
+  <line x1="470" y1="20877.2" x2="470" y2="20910.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="315.5,20913.2 642.5,20913.2 624.5,20957.2 297.5,20957.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="20940.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;15) После уничтожения: &quot;;</text>
+  <line x1="470" y1="20959.2" x2="470" y2="20992.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="20995.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="21022.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="21041.2" x2="470" y2="21074.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="329.4,21077.2 610.6,21077.2 638.6,21099.2 610.6,21121.2 329.4,21121.2 301.4,21099.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="21104.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">(loadFromFile(list, fileName))</text>
+  <polygon points="269.1,21159.2 688.9,21159.2 670.9,21203.2 251.1,21203.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="21186.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;16) Список восстановлен из файла: &quot;;</text>
+  <line x1="470" y1="21123.2" x2="470" y2="21156.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="482" y="21146.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">1</text>
+  <polygon points="816.9,21159.2 1160.7,21159.2 1142.7,21203.2 798.9,21203.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="979.8" y="21186.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;16) Ошибка чтения файла: &quot;;</text>
+  <line x1="638.6" y1="21099.2" x2="979.8" y2="21099.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="979.8" y1="21099.2" x2="979.8" y2="21156.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="809.2" y="21091.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111">0</text>
+  <line x1="470" y1="21203.2" x2="470" y2="21241.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="979.8" y1="21203.2" x2="979.8" y2="21241.2" stroke="#111111" stroke-width="1.8" />
+  <line x1="979.8" y1="21241.2" x2="470" y2="21241.2" stroke="#111111" stroke-width="1.8" />
+  <circle cx="470" cy="21241.2" r="2.6" fill="#111111" />
+  <line x1="470" y1="21243.2" x2="470" y2="21276.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="21279.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="21306.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="21325.2" x2="470" y2="21358.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="374.0" y="21361.2" width="191.9" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="21388.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">destroyList(list);</text>
+  <line x1="470" y1="21407.2" x2="470" y2="21440.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="269.1,21443.2 688.9,21443.2 670.9,21487.2 251.1,21487.2" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="21470.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">cout &lt;&lt; &quot;17) После финального уничтожения: &quot;;</text>
+  <line x1="470" y1="21489.2" x2="470" y2="21522.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="382.5" y="21525.2" width="175.0" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="21552.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">printList(list);</text>
+  <line x1="470" y1="21571.2" x2="470" y2="21604.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="409.0" y="21607.2" width="122.0" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="21634.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">return 0;</text>
+  <line x1="470" y1="16646.8" x2="470" y2="16679.8" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+  <rect x="414" y="21689.2" width="112" height="44" rx="22" ry="22" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+  <text x="470" y="21716.2" text-anchor="middle" font-family="Courier New, Liberation Mono, monospace" font-size="14" fill="#111111" xml:space="preserve">конец</text>
+  <line x1="470" y1="21653.2" x2="470" y2="21686.2" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)" />
+</svg>
