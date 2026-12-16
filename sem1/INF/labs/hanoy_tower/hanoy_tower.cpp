@@ -66,6 +66,6 @@ int main()
 
     solve(SIZE, 1, 3, 2);
 
-    cout << "Готово! Всего ходов: " << moves << "\n";
+    cout << "Всего ходов: " << moves << "\n";
     return 0;
 }
