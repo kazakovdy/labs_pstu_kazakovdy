@@ -138,3 +138,9 @@ desktop.ini
 sem1/INF_backup_original/
 # Сторонний установщик, попавший в папку случайно
 sem1/Claude Setup.exe
+
+# ---------- Рабочие файлы лабораторных ----------
+# Создаются программами при запуске, в репозитории не нужны
+sem1/INF/labs/lab8/*.dat
+sem1/INF/labs/lab9/f1.txt
+sem1/INF/labs/lab9/f2.txt
