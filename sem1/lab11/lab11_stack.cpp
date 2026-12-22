@@ -47,16 +47,11 @@ bool removeByNumber(Stack& s, int number) {
 
     Stack tmp = createStack();
     int key;
-    bool found = true;
-    for (int i = 1; i < number && found; i++) {   // снимаем верхние number-1 элементов
-        found = pop(s, key);
-        if (found)
-            push(tmp, key);
-    }
-    if (found)
-        found = pop(s, key);                      // удаляемый элемент
+    for (int i = 1; i < number && pop(s, key); i++)   // снимаем верхние элементы
+        push(tmp, key);
 
-    while (pop(tmp, key))                         // возвращаем снятые элементы
+    bool found = pop(s, key);                         // удаляемый элемент
+    while (pop(tmp, key))                             // возвращаем снятые
         push(s, key);
     return found;
 }
@@ -98,55 +93,67 @@ void loadFromFile(Stack& s, const char* fileName) {
         push(s, key);
 }
 
+// 8. Сортировка вставками (по возрастанию от вершины), только операции стека.
+// В отсортированном стеке на вершине минимальный элемент.
+void insertionSort(Stack& s) {
+    Stack sorted = createStack();
+    Stack tmp = createStack();
+    int x, y, step = 0;
+
+    while (pop(s, x)) {
+        // снимаем элементы меньше x во вспомогательный стек
+        while (sorted.top && sorted.top->key < x) {
+            pop(sorted, y);
+            push(tmp, y);
+        }
+        push(sorted, x);                    // вставляем x на своё место
+        while (pop(tmp, y))                 // возвращаем снятые
+            push(sorted, y);
+
+        cout << "Шаг " << ++step << ": ";
+        for (Node* p = sorted.top; p; p = p->next)
+            cout << p->key << " ";
+        cout << endl;
+    }
+    s = sorted;
+}
+
 int main() {
     Stack s = createStack();
 
-    cout << "=== Стек ===" << endl;
-    cout << "Исходный (пустой) стек: ";
-    printStack(s);
-
-    int n;
+    int n = 0;
     cout << "Сколько элементов положить на вершину стека? ";
-    if (!(cin >> n) || n < 0) {
-        cout << "Ошибка: количество должно быть неотрицательным числом" << endl;
-        destroyStack(s);
-        return 1;
-    }
+    cin >> n;
     for (int i = 0; i < n; i++) {
-        int key;
+        int key = 0;
         cout << "Введите значение элемента " << i + 1 << ": ";
-        if (!(cin >> key)) {
-            cout << "Ошибка ввода значения" << endl;
-            destroyStack(s);
-            return 1;
-        }
+        cin >> key;
         addToBegin(s, key);
     }
-    cout << "Стек после добавления (от вершины к основанию): ";
+    cout << "После добавления: ";
     printStack(s);
 
-    int number;
+    int number = 0;
     cout << "Введите номер элемента для удаления (1 — вершина): ";
-    if (!(cin >> number)) {
-        cout << "Ошибка ввода номера" << endl;
-        destroyStack(s);
-        return 1;
-    }
+    cin >> number;
     if (removeByNumber(s, number))
-        cout << "Элемент удалён. Стек: ";
+        cout << "После удаления: ";
     else
-        cout << "Элемента с таким номером нет. Стек: ";
+        cout << "Нет элемента с таким номером: ";
+    printStack(s);
+
+    insertionSort(s);
+    cout << "После сортировки: ";
     printStack(s);
 
     saveToFile(s, "stack.txt");
-    cout << "Стек сохранён в файл stack.txt" << endl;
 
     destroyStack(s);
-    cout << "Стек уничтожен. Проверка: ";
+    cout << "После уничтожения: ";
     printStack(s);
 
     loadFromFile(s, "stack.txt");
-    cout << "Стек восстановлен из файла stack.txt: ";
+    cout << "После восстановления: ";
     printStack(s);
 
     destroyStack(s);

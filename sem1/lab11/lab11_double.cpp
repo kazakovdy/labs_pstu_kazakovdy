@@ -91,55 +91,77 @@ void loadFromFile(List& list, const char* fileName) {
     }
 }
 
+// 8. Сортировка вставками (по возрастанию): узлы не создаются заново,
+// а переставляются из исходного списка в отсортированный
+void insertionSort(List& list) {
+    Node* sorted = nullptr;
+    int step = 0;
+
+    while (list.head) {
+        Node* node = list.head;             // берём первый из необработанных
+        list.head = node->next;
+        if (list.head)
+            list.head->prev = nullptr;
+
+        Node* prev = nullptr;               // ищем место вставки
+        Node* cur = sorted;
+        while (cur && cur->key <= node->key) {
+            prev = cur;
+            cur = cur->next;
+        }
+        node->prev = prev;                  // связываем в обе стороны
+        node->next = cur;
+        if (cur)
+            cur->prev = node;
+        if (prev)
+            prev->next = node;
+        else
+            sorted = node;
+
+        cout << "Шаг " << ++step << ": ";
+        for (Node* p = sorted; p; p = p->next)
+            cout << p->key << " ";
+        cout << endl;
+    }
+    list.head = sorted;
+}
+
 int main() {
     List list = createList();
 
-    cout << "=== Двунаправленный список ===" << endl;
-    cout << "Исходный (пустой) список: ";
-    printList(list);
-
-    int n;
+    int n = 0;
     cout << "Сколько элементов добавить в начало списка? ";
-    if (!(cin >> n) || n < 0) {
-        cout << "Ошибка: количество должно быть неотрицательным числом" << endl;
-        destroyList(list);
-        return 1;
-    }
+    cin >> n;
     for (int i = 0; i < n; i++) {
-        int key;
+        int key = 0;
         cout << "Введите значение элемента " << i + 1 << ": ";
-        if (!(cin >> key)) {
-            cout << "Ошибка ввода значения" << endl;
-            destroyList(list);
-            return 1;
-        }
+        cin >> key;
         addToBegin(list, key);
     }
-    cout << "Список после добавления (от головы к хвосту): ";
+    cout << "После добавления: ";
     printList(list);
 
-    int number;
+    int number = 0;
     cout << "Введите номер элемента для удаления (нумерация с 1): ";
-    if (!(cin >> number)) {
-        cout << "Ошибка ввода номера" << endl;
-        destroyList(list);
-        return 1;
-    }
+    cin >> number;
     if (removeByNumber(list, number))
-        cout << "Элемент удалён. Список: ";
+        cout << "После удаления: ";
     else
-        cout << "Элемента с таким номером нет. Список: ";
+        cout << "Нет элемента с таким номером: ";
+    printList(list);
+
+    insertionSort(list);
+    cout << "После сортировки: ";
     printList(list);
 
     saveToFile(list, "list.txt");
-    cout << "Список сохранён в файл list.txt" << endl;
 
     destroyList(list);
-    cout << "Список уничтожен. Проверка: ";
+    cout << "После уничтожения: ";
     printList(list);
 
     loadFromFile(list, "list.txt");
-    cout << "Список восстановлен из файла list.txt: ";
+    cout << "После восстановления: ";
     printList(list);
 
     destroyList(list);

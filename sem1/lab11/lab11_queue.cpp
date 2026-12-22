@@ -102,55 +102,71 @@ void loadFromFile(Queue& q, const char* fileName) {
         enqueue(q, key);
 }
 
+// 8. Сортировка вставками (по возрастанию), только операции очереди.
+// Элементы по одному берутся из q и вставляются в отсортированную очередь,
+// которая для этого прокручивается один раз целиком.
+void insertionSort(Queue& q) {
+    Queue sorted = createQueue();
+    int x, y, step = 0;
+
+    while (dequeue(q, x)) {
+        bool inserted = false;
+        int n = sorted.size;
+        for (int i = 0; i < n; i++) {
+            dequeue(sorted, y);
+            if (!inserted && x < y) {       // место найдено: x перед y
+                enqueue(sorted, x);
+                inserted = true;
+            }
+            enqueue(sorted, y);
+        }
+        if (!inserted)
+            enqueue(sorted, x);             // x больше всех
+
+        cout << "Шаг " << ++step << ": ";
+        for (Node* p = sorted.front; p; p = p->next)
+            cout << p->key << " ";
+        cout << endl;
+    }
+    q = sorted;
+}
+
 int main() {
     Queue q = createQueue();
 
-    cout << "=== Очередь ===" << endl;
-    cout << "Исходная (пустая) очередь: ";
-    printQueue(q);
-
-    int n;
+    int n = 0;
     cout << "Сколько элементов добавить в начало очереди? ";
-    if (!(cin >> n) || n < 0) {
-        cout << "Ошибка: количество должно быть неотрицательным числом" << endl;
-        destroyQueue(q);
-        return 1;
-    }
+    cin >> n;
     for (int i = 0; i < n; i++) {
-        int key;
+        int key = 0;
         cout << "Введите значение элемента " << i + 1 << ": ";
-        if (!(cin >> key)) {
-            cout << "Ошибка ввода значения" << endl;
-            destroyQueue(q);
-            return 1;
-        }
+        cin >> key;
         addToBegin(q, key);
     }
-    cout << "Очередь после добавления (от начала к концу): ";
+    cout << "После добавления: ";
     printQueue(q);
 
-    int number;
-    cout << "Введите номер элемента для удаления (1 — начало очереди): ";
-    if (!(cin >> number)) {
-        cout << "Ошибка ввода номера" << endl;
-        destroyQueue(q);
-        return 1;
-    }
+    int number = 0;
+    cout << "Введите номер элемента для удаления: ";
+    cin >> number;
     if (removeByNumber(q, number))
-        cout << "Элемент удалён. Очередь: ";
+        cout << "После удаления: ";
     else
-        cout << "Элемента с таким номером нет. Очередь: ";
+        cout << "Нет элемента с таким номером: ";
+    printQueue(q);
+
+    insertionSort(q);
+    cout << "После сортировки: ";
     printQueue(q);
 
     saveToFile(q, "queue.txt");
-    cout << "Очередь сохранена в файл queue.txt" << endl;
 
     destroyQueue(q);
-    cout << "Очередь уничтожена. Проверка: ";
+    cout << "После уничтожения: ";
     printQueue(q);
 
     loadFromFile(q, "queue.txt");
-    cout << "Очередь восстановлена из файла queue.txt: ";
+    cout << "После восстановления: ";
     printQueue(q);
 
     destroyQueue(q);
