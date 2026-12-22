@@ -13,6 +13,7 @@
 
 #include <iostream>
 #include <cstdio>
+#include <clocale>
 using namespace std;
 
 struct Student {
@@ -27,13 +28,13 @@ struct Student {
 // ввод одного школьника
 void input(Student& s)
 {
-    cout << "Фамилия Имя Отчество: ";
+    cout << "Введите ФИО (фамилия имя отчество): ";
     cin >> s.surname >> s.name >> s.patronymic;
-    cout << "Класс: ";
+    cout << "Введите класс (например, 10): ";
     cin >> s.klass;
-    cout << "Телефон: ";
+    cout << "Введите номер телефона: ";
     cin >> s.phone;
-    cout << "Оценки (математика физика русский литература): ";
+    cout << "Введите 4 оценки (математика физика русский литература): ";
     for (int i = 0; i < 4; i++)
         cin >> s.marks[i];
 }
@@ -64,7 +65,7 @@ void create()
         return;
     }
     int n;
-    cout << "Сколько школьников? ";
+    cout << "Сколько школьников добавить в файл? ";
     if (!(cin >> n) || n < 0)
     {
         cout << "Ошибка ввода количества школьников" << endl;
@@ -220,11 +221,13 @@ void addToStart()
 int main()
 {
     setlocale(LC_ALL, "rus");
+    cout << "=== Формирование файла students.dat ===" << endl;
     create();
     print();
+    cout << "=== Удаление школьников, у которых есть хотя бы одна двойка ===" << endl;
     removeBad();
     print();
-    cout << "Новый школьник (в начало):" << endl;
+    cout << "=== Добавление нового школьника в начало файла ===" << endl;
     addToStart();
     print();
     return 0;

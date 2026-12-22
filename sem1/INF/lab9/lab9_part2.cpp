@@ -7,10 +7,13 @@ using namespace std;
 
 int main()
 {
+    cout << "Программа считает количество согласных букв в файле f2.txt." << endl;
+    cout << "Файл f2.txt должен находиться в папке с программой." << endl;
+
     ifstream f2("f2.txt");
     if (!f2.is_open())
     {
-        cout << "Error reading f2" << endl;
+        cout << "Ошибка: не удалось открыть файл f2.txt для чтения" << endl;
         return 1;
     }
     // Байты согласных заданы в кодировке Windows-1251, чтобы результат

@@ -74,10 +74,9 @@ int** DeleteTask(int** m, int& stroka, int k)
 
 int main()
 {
-    int stroka, stolbec;
-    cout << "Введите количество строк и столбцов" << endl;
-    cin >> stroka >> stolbec;
-    if (stroka < 1 || stolbec < 1)
+    int stroka = 0, stolbec = 0;
+    cout << "Введите количество строк и столбцов матрицы: ";
+    if (!(cin >> stroka >> stolbec) || stroka < 1 || stolbec < 1)
     {
         cout << "Неверный размер массива" << endl;
         return 1;
@@ -89,14 +88,14 @@ int main()
         return 1;
     }
 
+    cout << "Матрица заполняется случайными числами от 1 до 99." << endl;
     FillMatrix(matrix, stroka, stolbec);
     cout << "Исходный массив:" << endl;
     printMatrix(matrix, stroka, stolbec);
 
-    int k;
-    cout << "Номер удаляемой строки ";
-    cin >> k;
-    if (k < 1 || k > stroka)
+    int k = 0;
+    cout << "Введите номер удаляемой строки (от 1 до " << stroka << "): ";
+    if (!(cin >> k) || k < 1 || k > stroka)
     {
         cout << "Неверный номер строки" << endl;
         DeleteMatrix(matrix, stroka);

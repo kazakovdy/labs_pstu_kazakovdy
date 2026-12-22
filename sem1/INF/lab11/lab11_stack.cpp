@@ -100,20 +100,54 @@ void loadFromFile(Stack& s, const char* fileName) {
 
 int main() {
     Stack s = createStack();
+
+    cout << "=== Стек ===" << endl;
+    cout << "Исходный (пустой) стек: ";
     printStack(s);
 
-    addToBegin(s, 10);  printStack(s);
-    addToBegin(s, 20);  printStack(s);
-    addToBegin(s, 30);  printStack(s);            // 30 20 10
+    int n;
+    cout << "Сколько элементов положить на вершину стека? ";
+    if (!(cin >> n) || n < 0) {
+        cout << "Ошибка: количество должно быть неотрицательным числом" << endl;
+        destroyStack(s);
+        return 1;
+    }
+    for (int i = 0; i < n; i++) {
+        int key;
+        cout << "Введите значение элемента " << i + 1 << ": ";
+        if (!(cin >> key)) {
+            cout << "Ошибка ввода значения" << endl;
+            destroyStack(s);
+            return 1;
+        }
+        addToBegin(s, key);
+    }
+    cout << "Стек после добавления (от вершины к основанию): ";
+    printStack(s);
 
-    removeByNumber(s, 2);  printStack(s);         // 30 10
+    int number;
+    cout << "Введите номер элемента для удаления (1 — вершина): ";
+    if (!(cin >> number)) {
+        cout << "Ошибка ввода номера" << endl;
+        destroyStack(s);
+        return 1;
+    }
+    if (removeByNumber(s, number))
+        cout << "Элемент удалён. Стек: ";
+    else
+        cout << "Элемента с таким номером нет. Стек: ";
+    printStack(s);
 
     saveToFile(s, "stack.txt");
+    cout << "Стек сохранён в файл stack.txt" << endl;
+
     destroyStack(s);
-    printStack(s);                                // Стек пустой
+    cout << "Стек уничтожен. Проверка: ";
+    printStack(s);
 
     loadFromFile(s, "stack.txt");
-    printStack(s);                                // 30 10
+    cout << "Стек восстановлен из файла stack.txt: ";
+    printStack(s);
 
     destroyStack(s);
     return 0;

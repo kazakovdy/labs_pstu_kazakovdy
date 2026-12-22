@@ -104,20 +104,54 @@ void loadFromFile(Queue& q, const char* fileName) {
 
 int main() {
     Queue q = createQueue();
+
+    cout << "=== Очередь ===" << endl;
+    cout << "Исходная (пустая) очередь: ";
     printQueue(q);
 
-    addToBegin(q, 10);  printQueue(q);
-    addToBegin(q, 20);  printQueue(q);
-    addToBegin(q, 30);  printQueue(q);            // 30 20 10
+    int n;
+    cout << "Сколько элементов добавить в начало очереди? ";
+    if (!(cin >> n) || n < 0) {
+        cout << "Ошибка: количество должно быть неотрицательным числом" << endl;
+        destroyQueue(q);
+        return 1;
+    }
+    for (int i = 0; i < n; i++) {
+        int key;
+        cout << "Введите значение элемента " << i + 1 << ": ";
+        if (!(cin >> key)) {
+            cout << "Ошибка ввода значения" << endl;
+            destroyQueue(q);
+            return 1;
+        }
+        addToBegin(q, key);
+    }
+    cout << "Очередь после добавления (от начала к концу): ";
+    printQueue(q);
 
-    removeByNumber(q, 2);  printQueue(q);         // 30 10
+    int number;
+    cout << "Введите номер элемента для удаления (1 — начало очереди): ";
+    if (!(cin >> number)) {
+        cout << "Ошибка ввода номера" << endl;
+        destroyQueue(q);
+        return 1;
+    }
+    if (removeByNumber(q, number))
+        cout << "Элемент удалён. Очередь: ";
+    else
+        cout << "Элемента с таким номером нет. Очередь: ";
+    printQueue(q);
 
     saveToFile(q, "queue.txt");
+    cout << "Очередь сохранена в файл queue.txt" << endl;
+
     destroyQueue(q);
-    printQueue(q);                                // Очередь пустая
+    cout << "Очередь уничтожена. Проверка: ";
+    printQueue(q);
 
     loadFromFile(q, "queue.txt");
-    printQueue(q);                                // 30 10
+    cout << "Очередь восстановлена из файла queue.txt: ";
+    printQueue(q);
 
     destroyQueue(q);
     return 0;

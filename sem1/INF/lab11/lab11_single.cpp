@@ -88,20 +88,54 @@ void loadFromFile(List& list, const char* fileName) {
 
 int main() {
     List list = createList();
+
+    cout << "=== Односвязный список ===" << endl;
+    cout << "Исходный (пустой) список: ";
     printList(list);
 
-    addToBegin(list, 10);  printList(list);
-    addToBegin(list, 20);  printList(list);
-    addToBegin(list, 30);  printList(list);       // 30 20 10
+    int n;
+    cout << "Сколько элементов добавить в начало списка? ";
+    if (!(cin >> n) || n < 0) {
+        cout << "Ошибка: количество должно быть неотрицательным числом" << endl;
+        destroyList(list);
+        return 1;
+    }
+    for (int i = 0; i < n; i++) {
+        int key;
+        cout << "Введите значение элемента " << i + 1 << ": ";
+        if (!(cin >> key)) {
+            cout << "Ошибка ввода значения" << endl;
+            destroyList(list);
+            return 1;
+        }
+        addToBegin(list, key);
+    }
+    cout << "Список после добавления (от головы к хвосту): ";
+    printList(list);
 
-    removeByNumber(list, 2);  printList(list);    // 30 10
+    int number;
+    cout << "Введите номер элемента для удаления (нумерация с 1): ";
+    if (!(cin >> number)) {
+        cout << "Ошибка ввода номера" << endl;
+        destroyList(list);
+        return 1;
+    }
+    if (removeByNumber(list, number))
+        cout << "Элемент удалён. Список: ";
+    else
+        cout << "Элемента с таким номером нет. Список: ";
+    printList(list);
 
     saveToFile(list, "list.txt");
+    cout << "Список сохранён в файл list.txt" << endl;
+
     destroyList(list);
-    printList(list);                              // Список пустой
+    cout << "Список уничтожен. Проверка: ";
+    printList(list);
 
     loadFromFile(list, "list.txt");
-    printList(list);                              // 30 10
+    cout << "Список восстановлен из файла list.txt: ";
+    printList(list);
 
     destroyList(list);
     return 0;
