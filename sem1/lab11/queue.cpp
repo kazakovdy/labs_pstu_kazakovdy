@@ -187,43 +187,49 @@ void insertK(Queue& q, int pos, int k)
 // сортировка вставками
 void insertionSort(Queue& q)
 {
-    Queue res;
-    res.head = NULL;
-    res.tail = NULL;
-    int step = 1;
-    while (q.head != NULL)
+    int n = 0;
+    for (Node* p = q.head; p != NULL; p = p->next)
     {
-        int x = pop(q);
-        Queue t;
-        t.head = NULL;
-        t.tail = NULL;
-        int placed = 0;
-        while (res.head != NULL)
-        {
-            int v = pop(res);
-            if (v > x)
-            {
-                if (placed == 0)
-                {
-                    push(t, x);
-                    placed = 1;
-                }
-            }
-            push(t, v);
-        }
-        if (placed == 0)
-        {
-            push(t, x);
-        }
-        res = t;
-
-        cout << "Шаг " << step << ": ";
-        print(res);
-        cout << "  осталось: ";
-        print(q);
-        step++;
+        n++;
     }
-    q = res;
+    for (int i = 1; i < n; i++)
+    {
+        int j = i;
+        bool swapped = true;
+        while (j > 0 && swapped)
+        {
+            // прокручиваем элементы перед парой в конец
+            for (int m = 0; m < j - 1; m++)
+            {
+                push(q, pop(q));
+            }
+            int a = pop(q); // элемент j - 1
+            int b = pop(q); // элемент j
+            if (b < a)
+            {
+                push(q, b);
+                push(q, a);
+            }
+            else
+            {
+                push(q, a);
+                push(q, b);
+                swapped = false;
+            }
+            // прокручиваем остальные, чтобы порядок восстановился
+            int rest = n - j - 1;
+            for (int m = 0; m < rest; m++)
+            {
+                push(q, pop(q));
+            }
+            if (swapped)
+            {
+                j--;
+            }
+        }
+        cout << "Шаг " << i << ": ";
+        print(q);
+    }
 }
 
 // запись в файл

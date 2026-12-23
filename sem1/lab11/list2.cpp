@@ -180,32 +180,35 @@ void insertK(Node*& head, int pos, int k)
 // сортировка вставками
 void insertionSort(Node*& head)
 {
-    if (head == NULL)
+    int n = 0;
+    for (Node* p = head; p != NULL; p = p->next)
     {
-        return;
+        n++;
     }
-    int step = 1;
-    Node* cur = head->next;
-    while (cur != NULL)
+    Node* cur = head; // узел с номером i
+    for (int i = 1; i < n; i++)
     {
-        int x = cur->key;
-        Node* p = cur;
-        // сдвигаем большие элементы вправо
-        while (p->prev != NULL)
-        {
-            if (p->prev->key <= x)
-            {
-                break;
-            }
-            p->key = p->prev->key;
-            p = p->prev;
-        }
-        p->key = x;
-
-        cout << "Шаг " << step << ": ";
-        print(head);
-        step++;
         cur = cur->next;
+        Node* p = cur;
+        int j = i;
+        bool swapped = true;
+        while (j > 0 && swapped)
+        {
+            if (p->key < p->prev->key)
+            {
+                int temp = p->key;
+                p->key = p->prev->key;
+                p->prev->key = temp;
+                p = p->prev;
+                j--;
+            }
+            else
+            {
+                swapped = false;
+            }
+        }
+        cout << "Шаг " << i << ": ";
+        print(head);
     }
 }
 

@@ -179,47 +179,39 @@ void insertK(Node*& head, int pos, int k)
 // сортировка вставками
 void insertionSort(Node*& head)
 {
-    Node* sorted = NULL;
-    int step = 1;
-    while (head != NULL)
+    int n = 0;
+    for (Node* p = head; p != NULL; p = p->next)
     {
-        // берем первый элемент из списка
-        Node* cur = head;
-        head = head->next;
-
-        if (sorted == NULL)
-        {
-            cur->next = NULL;
-            sorted = cur;
-        }
-        else if (cur->key < sorted->key)
-        {
-            cur->next = sorted;
-            sorted = cur;
-        }
-        else
-        {
-            // ищем место для элемента
-            Node* p = sorted;
-            while (p->next != NULL)
-            {
-                if (p->next->key > cur->key)
-                {
-                    break;
-                }
-                p = p->next;
-            }
-            cur->next = p->next;
-            p->next = cur;
-        }
-
-        cout << "Шаг " << step << ": ";
-        print(sorted);
-        cout << "  осталось: ";
-        print(head);
-        step++;
+        n++;
     }
-    head = sorted;
+    for (int i = 1; i < n; i++)
+    {
+        int j = i;
+        bool swapped = true;
+        while (j > 0 && swapped)
+        {
+            // ищем узел с номером j - 1
+            Node* a = head;
+            for (int m = 0; m < j - 1; m++)
+            {
+                a = a->next;
+            }
+            Node* b = a->next;
+            if (b->key < a->key)
+            {
+                int temp = b->key;
+                b->key = a->key;
+                a->key = temp;
+                j--;
+            }
+            else
+            {
+                swapped = false;
+            }
+        }
+        cout << "Шаг " << i << ": ";
+        print(head);
+    }
 }
 
 // запись в файл

@@ -156,33 +156,45 @@ void insertK(Node*& s, int pos, int k)
     }
 }
 
-// сортировка вставками (через второй стек)
+// сортировка вставками
 void insertionSort(Node*& s)
 {
-    Node* t = NULL;
-    int step = 1;
-    while (s != NULL)
+    int n = 0;
+    for (Node* p = s; p != NULL; p = p->next)
     {
-        int x = pop(s);
-        // возвращаем назад все, что больше x
-        while (t != NULL)
-        {
-            if (t->key <= x)
-            {
-                break;
-            }
-            int v = pop(t);
-            push(s, v);
-        }
-        push(t, x);
-
-        cout << "Шаг " << step << ": вспомогательный: ";
-        print(t);
-        cout << "  исходный: ";
-        print(s);
-        step++;
+        n++;
     }
-    moveAll(t, s);
+    for (int i = 1; i < n; i++)
+    {
+        int j = i;
+        bool swapped = true;
+        while (j > 0 && swapped)
+        {
+            Node* t = NULL;
+            // убираем элементы, лежащие выше пары
+            for (int m = 0; m < j - 1; m++)
+            {
+                push(t, pop(s));
+            }
+            int a = pop(s); // элемент j - 1
+            int b = pop(s); // элемент j
+            if (b < a)
+            {
+                push(s, a);
+                push(s, b);
+                j--;
+            }
+            else
+            {
+                push(s, b);
+                push(s, a);
+                swapped = false;
+            }
+            moveAll(t, s);
+        }
+        cout << "Шаг " << i << ": ";
+        print(s);
+    }
 }
 
 // запись в файл

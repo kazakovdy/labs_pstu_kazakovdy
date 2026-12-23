@@ -31,7 +31,7 @@ int main()
         cout << "(b - a) / 2 = " << (b - a) / 2 << endl;
 
         x0 = x1;
-        x1 = x0 - f(x0) / df(x0);
+        x1 = x0 - f(x0) / df(x0); /// формулы
         dx = fabs(x1 - x0);
         cout << "x = " << x1 << ", |x1 - x0| = " << dx << endl;
 
